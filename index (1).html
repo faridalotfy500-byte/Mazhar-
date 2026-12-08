@@ -1,0 +1,2024 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAZHAR | Fashion & Shoes</title>
+<style>
+:root{--ink:#24211e;--cream:#f7f2eb;--sand:#e8ddd0;--gold:#a98555;--muted:#81786f;--white:#fff;--green:#287447;--red:#a33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fffdf9ed;border-bottom:1px solid #e9e0d6;backdrop-filter:blur(10px)}
+.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:28px;letter-spacing:3px;font-weight:bold;direction:ltr}
+.logo small{display:block;font:10px Tahoma;letter-spacing:4px;text-align:center;color:var(--gold);margin-top:2px}
+button,.btn{border:0;border-radius:7px;padding:10px 15px;background:var(--ink);color:white;cursor:pointer;font-weight:bold;font-family:inherit}
+button.secondary{background:#eee5db;color:var(--ink)}
+button.gold{background:var(--gold)}
+button.danger{background:#9c4545}
+button.sm{padding:6px 10px;font-size:12px}
+main{max-width:1160px;margin:auto;padding:24px 22px}
+.hero{border-radius:16px;min-height:270px;padding:40px;display:flex;align-items:center;background:linear-gradient(110deg,#e9ded1,#f8f3ed 65%,#ded0c0);overflow:hidden}
+.hero h1{font:bold clamp(42px,7vw,76px) Georgia,serif;letter-spacing:4px;margin:0 0 10px;direction:ltr;text-align:right}
+.hero p{color:#5f554c;max-width:420px;line-height:1.9}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px;gap:10px;flex-wrap:wrap}
+
+/* Category Tabs */
+.cat-tabs{display:flex;gap:8px;margin:14px 0 22px;flex-wrap:wrap}
+.cat-tabs button{background:#eee5db;color:var(--ink);padding:9px 18px;border-radius:999px}
+.cat-tabs button.active{background:var(--ink);color:#fff}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
+.card{background:white;border:1px solid #eee5dc;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+
+/* Gallery & Image Browser */
+.gallery-wrap{background:#faf6f0;border-bottom:1px solid #eee5dc}
+.photo{height:230px;background:linear-gradient(135deg,#eee4d9,#d9c9b8);display:grid;place-items:center;color:#887967;font-size:46px;position:relative;overflow:hidden}
+.photo.clickable-photo{cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-tap-hint{position:absolute;bottom:8px;right:8px;background:#24211ec7;color:#fff;font-size:11px;padding:4px 9px;border-radius:999px;pointer-events:none}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#24211ec9;color:#fff;border-radius:50%;width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px;z-index:2}
+.nav-arrow.prev{right:8px}
+.nav-arrow.next{left:8px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#fff}
+.thumb{width:46px;height:46px;border-radius:6px;overflow:hidden;border:2px solid transparent;cursor:pointer;flex-shrink:0;padding:0;background:#eee}
+.thumb.active{border-color:var(--gold)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Admin preview image management strip under each photo */
+.admin-photo-controls{padding:10px;background:#fdfbf8;border-top:1px dashed #e6dcd0;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}
+.admin-img-slot{background:#fff;border:1px solid #e6dcd0;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.admin-img-slot img{width:100%;height:74px;object-fit:cover;border-radius:6px}
+.admin-img-slot .slot-actions{display:flex;gap:4px;width:100%}
+.admin-img-slot .slot-actions button,.admin-img-slot .slot-actions label.replace-btn{flex:1;margin:0;padding:5px 6px;font-size:11px;text-align:center;border-radius:6px;cursor:pointer;font-weight:bold}
+.admin-img-slot label.replace-btn{background:#eee5db;color:var(--ink);display:inline-block}
+
+.cardbody{padding:15px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:17px}
+.price{font-weight:bold;color:var(--gold);margin:8px 0;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.card button.add-btn{width:100%;margin-top:auto}
+.panel{background:white;border:1px solid #eee5dc;border-radius:12px;padding:18px;margin-bottom:16px}
+.hidden{display:none!important}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd1c4;border-radius:7px;background:#fff;font:inherit;margin:4px 0 12px}
+label{font-size:13px;color:#655b52;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 8px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
+th{color:var(--muted);background:#faf6f0}
+
+/* Admin Vertical Sidebar Layout */
+.admin-layout{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
+.admin-sidebar{width:245px;flex-shrink:0;background:white;border:1px solid #eee5dc;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:85px}
+.admin-sidebar button{width:100%;text-align:right;background:#f7f2eb;color:#332d27;padding:12px 14px;border-radius:8px;transition:0.2s}
+.admin-sidebar button:hover{background:#eadfd2}
+.admin-sidebar button.active{background:var(--ink);color:white}
+.admin-content{flex:1;min-width:0}
+
+/* Option Bands & Chips */
+.option-band{background:#faf6f0;border:1px solid #e6dcd0;border-radius:8px;padding:9px 10px;margin-bottom:8px}
+.option-band-title{font-size:12px;font-weight:bold;color:#4a423a;margin-bottom:5px;display:block}
+.chip-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{border:1px solid #d5c7b8;background:#fff;color:var(--ink);padding:5px 11px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:bold;transition:0.15s}
+.chip:hover{border-color:var(--gold)}
+.chip.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.unavailable{opacity:0.45;text-decoration:line-through;cursor:not-allowed;background:#f4f0eb}
+.set-row{background:#fff;border:1px solid #e6dcd0;border-radius:8px;padding:9px;margin-top:6px}
+.set-row-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;font-weight:bold}
+
+/* Dynamic Item Rows in Admin */
+.dyn-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;background:#faf6f0;padding:8px;border-radius:8px;border:1px solid #ebe2d7}
+.dyn-row input,.dyn-row select{margin:0}
+
+/* Customer My Orders Section */
+.order-card{background:#faf6f0;border:1px solid #e6dcd0;border-radius:10px;padding:14px;margin-bottom:12px}
+.status-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold;background:var(--ink);color:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{padding:16px;background:#f7f2eb;border-radius:9px}
+.stat b{display:block;font-size:22px;margin-top:8px}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:16px}
+.modalbox{background:white;border-radius:13px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}
+#permEditor{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:10px 0}
+#permEditor label{display:flex;align-items:center;gap:8px;cursor:pointer;background:#faf6f0;padding:8px 10px;border-radius:8px;border:1px solid #e6dcd0}
+@media(max-width:768px){
+  .admin-layout{flex-direction:column}
+  .admin-sidebar{width:100%;position:static}
+}
+@media(max-width:600px){
+  .hero{padding:25px;min-height:220px}.nav{padding:12px}.logo{font-size:23px}main{padding:16px}.photo{height:190px}
+  table{font-size:12px}th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">MAZHAR<small>FASHION & SHOES</small></div>
+    <div class="row" style="flex:0 1 auto">
+      <button id="adminLoginBtn" class="secondary" onclick="openLogin()">دخول الأدمن</button>
+      <button id="myOrdersBtn" class="secondary" onclick="showMyOrders()">طلباتي (<span id="myOrdersCount">0</span>)</button>
+      <button id="cartBtn" class="secondary" onclick="showCart()">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main id="store">
+  <section class="hero">
+    <div>
+      <div class="muted">اختاري إطلالتك بثقة</div>
+      <h1>MAZHAR</h1>
+      <p>قطع مختارة من الملابس والأحذية، بتفاصيل بسيطة وأناقة تناسب كل يوم.</p>
+      <button class="gold" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">تسوقي الآن</button>
+    </div>
+  </section>
+
+  <!-- قسم SALE بالانجليزي في أول المتجر للعميل -->
+  <section id="saleSection">
+    <div class="sectionhead">
+      <div>
+        <h2 style="margin:0;direction:ltr;text-align:right;font-family:Georgia,serif;letter-spacing:2px">SALE 🔥</h2>
+        <span class="muted">عروض وخصومات MAZHAR</span>
+      </div>
+    </div>
+    <div class="products" id="saleProducts"></div>
+  </section>
+
+  <div class="sectionhead" id="productsSection">
+    <div><h2 style="margin:0">تسوقي أحدث المنتجات</h2><span class="muted">اضغطي على الصورة لإضافتها للسلة مباشرة أو اختاري العدد والمقاس واللون</span></div>
+  </div>
+
+  <!-- أزرار بسيطة للأقسام بدون شريط بحث -->
+  <div class="cat-tabs">
+    <button class="active" onclick="setCategoryFilter('all',this)">كل المنتجات</button>
+    <button onclick="setCategoryFilter('ملابس',this)">ملابس</button>
+    <button onclick="setCategoryFilter('أحذية',this)">أحذية</button>
+  </div>
+
+  <section>
+    <div class="sectionhead"><div><h2 style="margin:0">كل المنتجات</h2><span class="muted">تسوقي باقي المجموعة</span></div></div>
+    <div class="products" id="products"></div>
+  </section>
+</main>
+
+<main id="admin" class="hidden">
+  <div class="sectionhead" style="margin-top:0">
+    <div><h2 style="margin:0">لوحة تحكم MAZHAR</h2><span class="muted">إدارة المتجر والإعلانات والخصومات والطلبات والشحن</span></div>
+    <button class="secondary" onclick="logout()">خروج</button>
+  </div>
+
+  <div class="admin-layout">
+    <!-- القائمة الجانبية الرأسية للأدوات -->
+    <aside class="admin-sidebar">
+      <button class="active" data-tab="overview" onclick="tab('overview',this)">📊 نظرة عامة</button>
+      <button data-tab="manage" onclick="tab('manage',this)">➕ إضافة إعلان / منتج</button>
+      <button data-tab="discountsPage" onclick="tab('discountsPage',this)">🏷️ إضافة خصومات (SALE)</button>
+      <button data-tab="adsList" onclick="tab('adsList',this)">📢 الإعلانات المنشورة</button>
+      <button data-tab="previewPosts" onclick="tab('previewPosts',this)">👁️ مشاهدة المنشورات</button>
+      <button data-tab="colorsPage" onclick="tab('colorsPage',this)">🎨 إضافة ألوان</button>
+      <button data-tab="shippingPage" onclick="tab('shippingPage',this)">🚚 مصاريف الشحن</button>
+      <button data-tab="orders" onclick="tab('orders',this)">📦 الطلبات</button>
+      <button data-tab="collected" onclick="tab('collected',this)">💰 الطلبات المحصلة</button>
+      <button data-tab="cancelled" onclick="tab('cancelled',this)">❌ الطلبات الملغاة</button>
+      <button data-tab="reports" onclick="tab('reports',this)">📈 التقارير</button>
+      <button id="usersTabBtn" data-tab="users" onclick="tab('users',this)">👥 المستخدمون والصلاحيات</button>
+    </aside>
+
+    <div class="admin-content">
+      <!-- نظرة عامة -->
+      <section id="overview" class="adminTab">
+        <div class="stats" id="stats"></div>
+        <div class="panel" style="margin-top:16px"><h3>آخر الطلبات</h3><div id="recentOrders"></div></div>
+      </section>
+
+      <!-- إضافة منتج / إعلان -->
+      <section id="manage" class="adminTab hidden">
+        <div class="panel">
+          <h3>إضافة إعلان / منتج جديد</h3>
+          <div class="row">
+            <div><label>اسم المنتج</label><input id="pname" placeholder="مثال: طقم صيفي"></div>
+            <div><label>القسم</label><select id="pcat"><option>ملابس</option><option>أحذية</option></select></div>
+            <div><label>السعر (جنيه)</label><input id="pprice" type="number" min="0" placeholder="0"></div>
+          </div>
+          <label>وصف المنتج</label>
+          <textarea id="pdesc" rows="2" placeholder="اكتبي وصف المنتج والتفاصيل هنا"></textarea>
+
+          <div class="row" style="align-items:flex-start;margin-top:8px">
+            <!-- بند المقاسات مع متوفر / غير متوفر -->
+            <div class="panel" style="background:#fdfbf8;margin:0">
+              <div class="row" style="margin-bottom:8px">
+                <label style="margin:0">المقاسات (أدخلي كل مقاس وحالته)</label>
+                <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="addSizeRow('addSizesList')">+ إضافة مقاس</button>
+              </div>
+              <div id="addSizesList"></div>
+            </div>
+
+            <!-- الألوان مع متوفر / غير متوفر -->
+            <div class="panel" style="background:#fdfbf8;margin:0">
+              <div class="row" style="margin-bottom:8px">
+                <label style="margin:0">الألوان المتاحة للمنتج</label>
+                <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="addProductColorRow('addColorsList')">+ إضافة لون</button>
+              </div>
+              <div id="addColorsList"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>رفع صور المنتج من الجهاز (يمكن اختيار عدة صور للإعلان الواحد)</label>
+            <input id="pimgFiles" type="file" accept="image/*" multiple onchange="previewSelectedFiles(this,'addImgPreview')">
+            <div id="addImgPreview" class="chip-group" style="margin-top:6px"></div>
+          </div>
+          <button onclick="addProduct()">نشر الإعلان / إضافة المنتج</button>
+        </div>
+      </section>
+
+      <!-- بند إضافة خصومات وتفعيلها لأي منتج لتظهر في SALE -->
+      <section id="discountsPage" class="adminTab hidden">
+        <div class="panel">
+          <h3>🏷️ إدارة الخصومات وعروض SALE</h3>
+          <p class="muted">اختاري لكل منتج نوع الخصم (<b>مبلغ بالجنيه</b> أو <b>نسبة مئوية %</b>) وأدخلي القيمة، ثم فعّلي الخصم ليظهر في قسم <b>SALE</b> في أول المتجر.</p>
+          <div id="discountsTable"></div>
+        </div>
+      </section>
+
+      <!-- صفحة مصاريف الشحن وإضافة المحافظات -->
+      <section id="shippingPage" class="adminTab hidden">
+        <div class="panel">
+          <h3>🚚 إدارة المحافظات ومصاريف الشحن</h3>
+          <p class="muted">أضيفي كل محافظة ومبلغ الشحن الخاص بها، ليظهر للعميل إجمالي الفاتورة شامل الشحن عند الطلب.</p>
+          <div class="dyn-row" style="max-width:560px">
+            <input id="newGovName" placeholder="اسم المحافظة (مثال: القاهرة، الجيزة، الإسكندرية)">
+            <input id="newGovFee" type="number" min="0" placeholder="مبلغ الشحن (ج.م)" style="width:170px">
+            <button onclick="addOrUpdateGovernorate()" style="flex:0 0 auto">إضافة / حفظ</button>
+          </div>
+          <div id="governoratesTable" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- صفحة الإعلانات اللي نزلت والتعديل عليها -->
+      <section id="adsList" class="adminTab hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:12px">
+            <div>
+              <h3 style="margin:0">الإعلانات والمنتجات المنشورة</h3>
+              <span class="muted">يمكنك مشاهدة جميع الإعلانات وتعديل أي إعلان (الاسم، السعر، الخصم، الألوان، المقاسات، الصور)</span>
+            </div>
+          </div>
+          <div id="productTable"></div>
+        </div>
+      </section>
+
+      <!-- خانة مشاهدة المنشورات كما يراها العميل + حذف ورفع بديل تحت كل صورة -->
+      <section id="previewPosts" class="adminTab hidden">
+        <div class="panel">
+          <h3 style="margin-top:0">👁️ مشاهدة المنشورات (عرض العميل)</h3>
+          <p class="muted">شاهدي الإعلان كما يظهر للعميل، وتحت كل صورة يمكنكِ حذفها أو رفع صورة بديلة مكانها مباشرة.</p>
+          <div class="products" id="adminPreviewCards"></div>
+        </div>
+      </section>
+
+      <!-- صفحة إضافة ألوان -->
+      <section id="colorsPage" class="adminTab hidden">
+        <div class="panel">
+          <h3>إدارة وإضافة الألوان</h3>
+          <p class="muted">أضيفي الألوان وحددي بجانب كل لون هل هو متوفر أم غير متوفر لتظهر في قائمة الاختيار السريع.</p>
+          <div class="dyn-row" style="max-width:520px">
+            <input id="globalColorName" placeholder="اسم اللون (مثال: كشمير، أوف وايت)">
+            <select id="globalColorAvail" style="width:150px">
+              <option value="true">متوفر</option>
+              <option value="false">غير متوفر</option>
+            </select>
+            <button onclick="addGlobalColor()" style="flex:0 0 auto">إضافة اللون</button>
+          </div>
+          <div id="globalColorsTable" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- الطلبات -->
+      <section id="orders" class="adminTab hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px">
+            <h3 style="margin:0">متابعة الطلبات</h3>
+            <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="printAdminSection('orders','تقرير متابعة الطلبات')">🖨️ طباعة كشف الطلبات</button>
+          </div>
+          <div id="orderTable"></div>
+        </div>
+      </section>
+
+      <!-- الطلبات المحصلة -->
+      <section id="collected" class="adminTab hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px">
+            <h3 style="margin:0">الطلبات التي تم تحصيلها</h3>
+            <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="printAdminSection('collected','تقرير الطلبات المحصلة')">🖨️ طباعة الطلبات المحصلة</button>
+          </div>
+          <div id="collectedOrderTable"></div>
+        </div>
+      </section>
+
+      <!-- الطلبات الملغاة -->
+      <section id="cancelled" class="adminTab hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px">
+            <h3 style="margin:0">الطلبات الملغاة</h3>
+            <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="printAdminSection('cancelled','تقرير الطلبات الملغاة')">🖨️ طباعة الطلبات الملغاة</button>
+          </div>
+          <p class="muted">الطلبات التي تم إلغاؤها من الإدارة. يمكنكِ استرجاع أي طلب أو حذفه نهائياً أو طباعة فاتورته.</p>
+          <div id="cancelledOrderTable"></div>
+        </div>
+      </section>
+
+      <!-- التقارير -->
+      <section id="reports" class="adminTab hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:12px">
+            <h3 style="margin:0">تقارير المتجر</h3>
+            <button type="button" class="gold sm" style="flex:0 0 auto" onclick="printReport()">🖨️ طباعة التقرير</button>
+          </div>
+          <div id="reportStats" class="stats"></div>
+        </div>
+      </section>
+
+      <!-- المستخدمون وصلاحيات كل خانة داخل الإدارة -->
+      <section id="users" class="adminTab hidden">
+        <div class="panel">
+          <h3>إنشاء حساب مستخدم</h3>
+          <div class="row">
+            <div><label>اسم المستخدم</label><input id="newUser" placeholder="اسم الدخول"></div>
+            <div><label>كلمة المرور</label><input id="newPass" type="password" placeholder="كلمة مرور للحساب"></div>
+            <div><label>نوع الحساب</label><select id="newRole"><option value="admin">أدمن</option><option value="staff">موظف بصلاحيات محددة</option></select></div>
+          </div>
+          <label>حددي صلاحية كل خانة داخل الإدارة للموظف:</label>
+          <div id="permEditor">
+            <label><input type="checkbox" id="perm_overview" checked style="width:auto;margin:0"> 📊 نظرة عامة</label>
+            <label><input type="checkbox" id="perm_manage" checked style="width:auto;margin:0"> ➕ إضافة إعلان / منتج</label>
+            <label><input type="checkbox" id="perm_discounts" checked style="width:auto;margin:0"> 🏷️ إضافة خصومات (SALE)</label>
+            <label><input type="checkbox" id="perm_adsList" checked style="width:auto;margin:0"> 📢 الإعلانات المنشورة</label>
+            <label><input type="checkbox" id="perm_previewPosts" checked style="width:auto;margin:0"> 👁️ مشاهدة المنشورات</label>
+            <label><input type="checkbox" id="perm_colors" checked style="width:auto;margin:0"> 🎨 إضافة ألوان</label>
+            <label><input type="checkbox" id="perm_shipping" checked style="width:auto;margin:0"> 🚚 مصاريف الشحن</label>
+            <label><input type="checkbox" id="perm_orders" checked style="width:auto;margin:0"> 📦 الطلبات</label>
+            <label><input type="checkbox" id="perm_collected" checked style="width:auto;margin:0"> 💰 الطلبات المحصلة</label>
+            <label><input type="checkbox" id="perm_cancelled" checked style="width:auto;margin:0"> ❌ الطلبات الملغاة</label>
+            <label><input type="checkbox" id="perm_reports" checked style="width:auto;margin:0"> 📈 التقارير</label>
+            <label><input type="checkbox" id="perm_users" style="width:auto;margin:0"> 👥 المستخدمون والصلاحيات</label>
+          </div>
+          <button onclick="createUser()">إنشاء الحساب</button>
+        </div>
+        <div class="panel">
+          <h3>الحسابات وصلاحيات كل خانة</h3>
+          <p class="muted">لا يتم عرض كلمات المرور. يمكنكِ تعديل صلاحية أي خانة لأي موظف في أي وقت.</p>
+          <div id="usersTable"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>MAZHAR · FASHION & SHOES</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modalbox">
+    <div class="row" style="margin-bottom:10px">
+      <h3 id="modalTitle" style="margin:0">تفاصيل</h3>
+      <button class="secondary sm" style="flex:0 0 auto" onclick="closeModal()">إغلاق</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const KEY='mazhar_demo_v2', AUTH='mazhar_accounts_v2', MY_ORDERS_KEY='mazhar_my_orders_v1';
+const PERM_KEYS=[
+  {key:'overview',label:'نظرة عامة'},
+  {key:'manage',label:'إضافة إعلان / منتج'},
+  {key:'discounts',label:'إضافة خصومات (SALE)'},
+  {key:'adsList',label:'الإعلانات المنشورة'},
+  {key:'previewPosts',label:'مشاهدة المنشورات'},
+  {key:'colors',label:'إضافة ألوان'},
+  {key:'shipping',label:'مصاريف الشحن'},
+  {key:'orders',label:'الطلبات'},
+  {key:'collected',label:'الطلبات المحصلة'},
+  {key:'cancelled',label:'الطلبات الملغاة'},
+  {key:'reports',label:'التقارير'},
+  {key:'users',label:'المستخدمون والصلاحيات'}
+];
+
+let defaultProducts=[
+  {id:1,name:'طقم كلاسيك قطعتين',cat:'ملابس',price:450,discount:0,discountEnabled:false,description:'خامة قطن عالية الجودة مريحة للاستخدام اليومي',img:'',images:[],
+   sizes:[{name:'S',available:true},{name:'M',available:true},{name:'L',available:false}],
+   colors:[{name:'أسود',available:true},{name:'أبيض',available:true},{name:'بيج',available:false}]},
+  {id:2,name:'حذاء يومي مريح',cat:'أحذية',price:650,discountType:'amount',discount:50,discountEnabled:true,description:'نعل طبي خفيف وأنيق',img:'',images:[],
+   sizes:[{name:'37',available:true},{name:'38',available:true},{name:'39',available:true},{name:'40',available:false}],
+   colors:[{name:'أبيض',available:true},{name:'بني',available:false}]},
+  {id:3,name:'فستان أنيق',cat:'ملابس',price:780,discount:0,discountEnabled:false,description:'تصميم عصري يناسب الخروجات والمناسبات',img:'',images:[],
+   sizes:[{name:'M',available:true},{name:'L',available:true},{name:'XL',available:true}],
+   colors:[{name:'أسود',available:true},{name:'نبيتي',available:true}]}
+];
+let defaultColors=[
+  {name:'أسود',available:true},
+  {name:'أبيض',available:true},
+  {name:'بيج',available:true},
+  {name:'نبيتي',available:true},
+  {name:'بني',available:false}
+];
+
+function fullPerms(val=true){
+  let obj={};
+  PERM_KEYS.forEach(p=>obj[p.key]=val);
+  return obj;
+}
+
+function normalizePerms(raw){
+  let base=fullPerms(false);
+  if(!raw) return base;
+  PERM_KEYS.forEach(p=>{
+    if(typeof raw[p.key]==='boolean') base[p.key]=raw[p.key];
+  });
+  // دعم التوافق مع الصلاحيات القديمة
+  if(raw.products){
+    ['manage','discounts','adsList','previewPosts','colors','shipping'].forEach(k=>{
+      if(typeof raw[k]!=='boolean') base[k]=true;
+    });
+  }
+  return base;
+}
+
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+  products:defaultProducts,
+  orders:[],
+  masterColors:defaultColors,
+  settings:{shippingFee:0,governorateShipping:{'القاهرة':60,'الجيزة':65,'الإسكندرية':75}}
+};
+let accounts=JSON.parse(localStorage.getItem(AUTH)||'null')||[{username:'farida',password:'2631999',role:'super',permissions:fullPerms(true)}];
+let myOrderIds=JSON.parse(localStorage.getItem(MY_ORDERS_KEY)||'[]');
+
+accounts.forEach(a=>{ a.permissions=normalizePerms(a.permissions); });
+
+data.settings=data.settings||{shippingFee:0,governorateShipping:{}};
+data.settings.governorateShipping=data.settings.governorateShipping||{};
+if(!Array.isArray(data.masterColors)) data.masterColors=defaultColors;
+
+function computeDiscountAmount(p){
+  let raw=Math.max(0,Number(p.discount)||0);
+  let price=Math.max(0,Number(p.price)||0);
+  if(p.discountType==='percent'){
+    let pct=Math.min(100,raw);
+    return +(price*(pct/100)).toFixed(2);
+  }
+  return Math.min(price,raw);
+}
+function formatDiscountBadge(p){
+  let amt=computeDiscountAmount(p);
+  if(amt<=0) return '';
+  if(p.discountType==='percent'){
+    return `خصم ${Number(p.discount)}% (${money(amt)})`;
+  }
+  return `خصم ${money(amt)}`;
+}
+
+data.products.forEach(p=>{
+  if(p.discount==null)p.discount=0;
+  if(!p.discountType)p.discountType='amount';
+  if(p.discountEnabled==null)p.discountEnabled=computeDiscountAmount(p)>0;
+  if(p.description==null)p.description='';
+  if(!Array.isArray(p.images))p.images=p.img?[p.img]:[];
+  if(!Array.isArray(p.sizes)){
+    p.sizes=(p.size||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>({name:s,available:true}));
+  }
+  if(!Array.isArray(p.colors)) p.colors=[];
+});
+
+let currentUser=null, cart=[];
+let selectedCat='all';
+let selectedGovForCart='';
+let productSelections={};
+let photoIndexMap={};
+
+function syncHeaderVisibility(){
+  let isAdminView=!!currentUser && !document.getElementById('admin').classList.contains('hidden');
+  document.getElementById('cartBtn').classList.toggle('hidden', isAdminView);
+  document.getElementById('myOrdersBtn').classList.toggle('hidden', isAdminView);
+  document.getElementById('adminLoginBtn').classList.toggle('hidden', isAdminView);
+  updateMyOrdersBadge();
+}
+
+function updateMyOrdersBadge(){
+  let mine=getCustomerOrders();
+  let el=document.getElementById('myOrdersCount');
+  if(el) el.textContent=mine.length;
+}
+
+function getCustomerOrders(){
+  return data.orders.filter(o=>myOrderIds.includes(o.id));
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+  localStorage.setItem(AUTH,JSON.stringify(accounts));
+  localStorage.setItem(MY_ORDERS_KEY,JSON.stringify(myOrderIds));
+}
+let mainAdmin=accounts.find(a=>a.role==='super');
+if(mainAdmin){mainAdmin.username='farida';mainAdmin.password='2631999';mainAdmin.permissions=fullPerms(true);}
+else{accounts.unshift({username:'farida',password:'2631999',role:'super',permissions:fullPerms(true)})}
+save();
+
+function money(n){return Number(n||0).toLocaleString('ar-EG')+' ج.م'}
+function finalPrice(p){let d=p.discountEnabled?computeDiscountAmount(p):0;return Math.max(0,+(Number(p.price||0)-d).toFixed(2))}
+function shippingFor(governorate){
+  let raw=(governorate||'').trim();
+  let map=data.settings.governorateShipping||{};
+  if(raw){
+    if(Object.prototype.hasOwnProperty.call(map,raw)){
+      return Number(map[raw])||0;
+    }
+    let foundKey=Object.keys(map).find(k=>k.trim()===raw);
+    if(foundKey){
+      return Number(map[foundKey])||0;
+    }
+  }
+  return Number(data.settings.shippingFee)||0;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function colorText(p){
+  return (p.colors||[]).map(c=>`${esc(c.name)} (<b style="color:${c.available?'var(--green)':'var(--red)'}">${c.available?'متوفر':'غير متوفر'}</b>)`).join(' · ')||'<span class="muted">لا توجد ألوان</span>';
+}
+function sizeText(p){
+  return (p.sizes||[]).map(s=>`${esc(s.name)} (<b style="color:${s.available?'var(--green)':'var(--red)'}">${s.available?'متوفر':'غير متوفر'}</b>)`).join(' · ')||'<span class="muted">لا توجد مقاسات</span>';
+}
+
+function setCategoryFilter(cat, btn){
+  selectedCat=cat;
+  document.querySelectorAll('.cat-tabs button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderProducts();
+}
+
+/* ====== تصفح الصور للمنتج + إضافة مباشرة للسلة عند الضغط على الصورة ====== */
+function getImgs(p){
+  return p.images&&p.images.length?p.images:(p.img?[p.img]:[]);
+}
+
+function stepPhoto(id, delta, scope='store'){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let imgs=getImgs(p); if(imgs.length<2)return;
+  let key=scope+'_'+id;
+  let cur=photoIndexMap[key]||0;
+  photoIndexMap[key]=(cur+delta+imgs.length)%imgs.length;
+  refreshCardGallery(id, scope);
+}
+
+function setPhotoIndex(id, idx, scope='store'){
+  let key=scope+'_'+id;
+  photoIndexMap[key]=idx;
+  refreshCardGallery(id, scope);
+}
+
+function refreshCardGallery(id, scope='store'){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let el=document.getElementById(`gallery-${scope}-${id}`);
+  if(el) el.innerHTML=renderGallery(p, scope);
+}
+
+function onPhotoClick(id, idx, scope){
+  if(scope!=='store') return;
+  photoIndexMap['store_'+id]=idx;
+  refreshCardGallery(id, 'store');
+  let p=data.products.find(x=>x.id===id);
+  let st=getProductState(p);
+  if(st.qty===0){
+    changeProductQty(id, 1, 'store');
+  }
+  addCart(id, {pickedImage:getImgs(p)[idx]||''});
+}
+
+function renderGallery(p, scope='store'){
+  let imgs=getImgs(p);
+  if(!imgs.length){
+    return `<div class="photo">✦</div>` + (scope==='admin' ? renderAdminPhotoSlots(p, imgs) : '');
+  }
+  let key=scope+'_'+p.id;
+  let idx=Math.min(photoIndexMap[key]||0, imgs.length-1);
+  let arrows=imgs.length>1?`
+    <button type="button" class="nav-arrow prev" title="الصورة السابقة" onclick="event.stopPropagation();stepPhoto(${p.id},1,'${scope}')">›</button>
+    <button type="button" class="nav-arrow next" title="الصورة التالية" onclick="event.stopPropagation();stepPhoto(${p.id},-1,'${scope}')">‹</button>
+  `:'';
+  let thumbs=imgs.length>1?`
+    <div class="thumbs">
+      ${imgs.map((src,i)=>`
+        <button type="button" class="thumb ${i===idx?'active':''}" onclick="event.stopPropagation();setPhotoIndex(${p.id},${i},'${scope}')">
+          <img src="${esc(src)}" alt="صورة ${i+1}">
+        </button>
+      `).join('')}
+    </div>
+  `:'';
+
+  let tapBadge = scope==='store' ? `<span class="photo-tap-hint">اضغطي لإضافتها للسلة</span>` : '';
+  let photoClass = scope==='store' ? 'photo clickable-photo' : 'photo';
+
+  return `
+    <div class="${photoClass}" onclick="onPhotoClick(${p.id},${idx},'${scope}')">
+      <img src="${esc(imgs[idx])}" alt="${esc(p.name)}" onerror="this.remove()">
+      ${tapBadge}
+      ${arrows}
+    </div>
+    ${thumbs}
+    ${scope==='admin' ? renderAdminPhotoSlots(p, imgs) : ''}
+  `;
+}
+
+function renderAdminPhotoSlots(p, imgs){
+  let slots = imgs.map((src, i)=>`
+    <div class="admin-img-slot">
+      <img src="${esc(src)}" alt="صورة ${i+1}">
+      <div class="slot-actions">
+        <label class="replace-btn" title="رفع صورة بديلة">
+          تغيير
+          <input type="file" accept="image/*" style="display:none" onchange="replaceAdPhoto(${p.id},${i},this)">
+        </label>
+        <button type="button" class="danger" title="حذف الصورة" onclick="deleteAdPhoto(${p.id},${i})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+
+  let addNewSlot = `
+    <div class="admin-img-slot" style="justify-content:center;border-style:dashed">
+      <div class="muted" style="font-size:11px;text-align:center">+ إضافة صور</div>
+      <div class="slot-actions">
+        <label class="replace-btn" style="background:var(--gold);color:#fff">
+          رفع صور
+          <input type="file" accept="image/*" multiple style="display:none" onchange="appendAdPhotos(${p.id},this)">
+        </label>
+      </div>
+    </div>
+  `;
+
+  return `<div class="admin-photo-controls">${slots}${addNewSlot}</div>`;
+}
+
+function deleteAdPhoto(productId, imgIdx){
+  if(!can('previewPosts'))return;
+  let p=data.products.find(x=>x.id===productId); if(!p)return;
+  let imgs=getImgs(p);
+  if(!imgs.length)return;
+  if(!confirm('هل أنت متأكدة من حذف هذه الصورة من الإعلان؟'))return;
+  imgs.splice(imgIdx,1);
+  p.images=imgs;
+  p.img=imgs[0]||'';
+  photoIndexMap['admin_'+productId]=0;
+  photoIndexMap['store_'+productId]=0;
+  try{save();}catch(e){alert('تعذر الحفظ.');return;}
+  refreshAdmin();
+  renderProducts();
+}
+
+function replaceAdPhoto(productId, imgIdx, input){
+  if(!can('previewPosts'))return;
+  let file=input.files && input.files[0];
+  if(!file)return;
+  let p=data.products.find(x=>x.id===productId); if(!p)return;
+  let reader=new FileReader();
+  reader.onload=()=>{
+    let imgs=getImgs(p);
+    imgs[imgIdx]=reader.result;
+    p.images=imgs;
+    p.img=imgs[0]||'';
+    try{save();}catch(e){alert('مساحة التخزين ممتلئة.');return;}
+    refreshAdmin();
+    renderProducts();
+  };
+  reader.readAsDataURL(file);
+}
+
+function appendAdPhotos(productId, input){
+  if(!can('previewPosts'))return;
+  let files=[...(input.files||[])];
+  if(!files.length)return;
+  let p=data.products.find(x=>x.id===productId); if(!p)return;
+  Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+    let r=new FileReader();
+    r.onload=()=>resolve(r.result);
+    r.onerror=()=>reject();
+    r.readAsDataURL(file);
+  }))).then(newImgs=>{
+    let imgs=getImgs(p).concat(newImgs);
+    p.images=imgs;
+    p.img=imgs[0]||'';
+    try{save();}catch(e){alert('مساحة التخزين ممتلئة.');return;}
+    refreshAdmin();
+    renderProducts();
+  });
+}
+
+function previewSelectedFiles(input, targetId){
+  let box=document.getElementById(targetId);
+  if(!box)return;
+  box.innerHTML='';
+  let files=[...(input.files||[])];
+  files.forEach(f=>{
+    let reader=new FileReader();
+    reader.onload=e=>{
+      let img=document.createElement('img');
+      img.src=e.target.result;
+      img.style.cssText='width:58px;height:58px;object-fit:cover;border-radius:6px;border:1px solid #ddd1c4';
+      box.appendChild(img);
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+/* ====== واجهة العميل: اختيار العدد من 0 (لإلغاء المنتج من السلة) إلى 20 ====== */
+function getProductState(p){
+  if(!productSelections[p.id]){
+    let firstColor=(p.colors||[]).find(c=>c.available)?.name||'';
+    let firstSize=(p.sizes||[]).find(s=>s.available)?.name||'';
+    productSelections[p.id]={qty:1,items:[{color:firstColor,size:firstSize}]};
+  }
+  return productSelections[p.id];
+}
+
+function changeProductQty(id, delta, scope='store'){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let st=getProductState(p);
+  let newQty=Math.max(0, Math.min(20, st.qty+delta));
+  st.qty=newQty;
+
+  if(newQty===0){
+    st.items=[];
+    if(scope==='store'){
+      let before=cart.length;
+      cart=cart.filter(c=>c.id!==id);
+      if(cart.length!==before){
+        document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.n,0);
+      }
+    }
+  }else{
+    let firstColor=(p.colors||[]).find(c=>c.available)?.name||'';
+    let firstSize=(p.sizes||[]).find(s=>s.available)?.name||'';
+    while(st.items.length<newQty) st.items.push({color:firstColor,size:firstSize});
+    while(st.items.length>newQty) st.items.pop();
+  }
+  updateCardSelectors(id, scope);
+}
+
+function selectSetOption(id, idx, field, val, scope='store'){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let st=getProductState(p);
+  if(st.items[idx]) st.items[idx][field]=val;
+  updateCardSelectors(id, scope);
+}
+
+function updateCardSelectors(id, scope='store'){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let box=document.getElementById(`selectors-${scope}-${id}`);
+  if(box) box.innerHTML=renderSetSelectors(p, scope);
+  let btn=document.getElementById(`addbtn-${scope}-${id}`);
+  let qty=getProductState(p).qty;
+  if(btn){
+    if(qty===0){
+      btn.textContent='تم إلغاء المنتج من السلة (0)';
+      btn.classList.add('secondary');
+    }else{
+      btn.textContent=`أضيفي للسلة (${qty})`;
+      btn.classList.remove('secondary');
+    }
+  }
+}
+
+function renderSetSelectors(p, scope='store'){
+  let st=getProductState(p);
+  let hasColors=(p.colors||[]).length>0;
+  let hasSizes=(p.sizes||[]).length>0;
+
+  let qtyBand=`
+    <div class="option-band">
+      <div class="row" style="margin:0">
+        <span class="option-band-title" style="margin:0">🔢 بند العدد (0 للإلغاء):</span>
+        <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto">
+          <button type="button" class="secondary sm" onclick="changeProductQty(${p.id},-1,'${scope}')">-</button>
+          <b style="min-width:22px;text-align:center">${st.qty}</b>
+          <button type="button" class="secondary sm" onclick="changeProductQty(${p.id},1,'${scope}')">+</button>
+        </div>
+      </div>
+    </div>`;
+
+  if(st.qty===0){
+    return qtyBand + `<div class="muted" style="font-size:12px;margin-bottom:8px">العدد 0 — تم إلغاء هذا المنتج من السلة. اضغطي + لإعادته.</div>`;
+  }
+
+  if(st.qty===1){
+    let item=st.items[0]||{color:'',size:''};
+    let colorBand=hasColors?`
+      <div class="option-band">
+        <span class="option-band-title">🎨 بند اللون:</span>
+        <div class="chip-group" style="margin:4px 0 0">
+          ${p.colors.map(c=>{
+            if(!c.available) return `<span class="chip unavailable" title="غير متوفر">${esc(c.name)} (غير متوفر)</span>`;
+            let sel=item.color===c.name?'selected':'';
+            return `<button type="button" class="chip ${sel}" onclick="selectSetOption(${p.id},0,'color','${esc(c.name)}','${scope}')">${esc(c.name)}</button>`;
+          }).join('')}
+        </div>
+      </div>`:'';
+
+    let sizeBand=hasSizes?`
+      <div class="option-band">
+        <span class="option-band-title">📏 بند المقاس:</span>
+        <div class="chip-group" style="margin:4px 0 0">
+          ${p.sizes.map(s=>{
+            if(!s.available) return `<span class="chip unavailable" title="غير متوفر">${esc(s.name)}</span>`;
+            let sel=item.size===s.name?'selected':'';
+            return `<button type="button" class="chip ${sel}" onclick="selectSetOption(${p.id},0,'size','${esc(s.name)}','${scope}')">${esc(s.name)}</button>`;
+          }).join('')}
+        </div>
+      </div>`:'';
+
+    return qtyBand + colorBand + sizeBand;
+  }
+
+  let setsHtml=st.items.map((item,idx)=>{
+    let colorBand=hasColors?`
+      <div style="margin-top:4px">
+        <span class="muted" style="font-size:12px">🎨 بند اللون:</span>
+        <div class="chip-group" style="margin:3px 0 6px">
+          ${p.colors.map(c=>{
+            if(!c.available) return `<span class="chip unavailable">${esc(c.name)} (غير متوفر)</span>`;
+            let sel=item.color===c.name?'selected':'';
+            return `<button type="button" class="chip ${sel}" onclick="selectSetOption(${p.id},${idx},'color','${esc(c.name)}','${scope}')">${esc(c.name)}</button>`;
+          }).join('')}
+        </div>
+      </div>`:'';
+
+    let sizeBand=hasSizes?`
+      <div>
+        <span class="muted" style="font-size:12px">📏 بند المقاس:</span>
+        <div class="chip-group" style="margin:3px 0 0">
+          ${p.sizes.map(s=>{
+            if(!s.available) return `<span class="chip unavailable">${esc(s.name)}</span>`;
+            let sel=item.size===s.name?'selected':'';
+            return `<button type="button" class="chip ${sel}" onclick="selectSetOption(${p.id},${idx},'size','${esc(s.name)}','${scope}')">${esc(s.name)}</button>`;
+          }).join('')}
+        </div>
+      </div>`:'';
+
+    return `
+      <div class="set-row">
+        <div class="set-row-header">
+          <span>قطعة / طقم (${idx+1})</span>
+          <span style="color:var(--gold)">${[item.color,item.size].filter(Boolean).join(' · ')||'حددي الاختيارات'}</span>
+        </div>
+        ${colorBand}
+        ${sizeBand}
+      </div>`;
+  }).join('');
+
+  return qtyBand + setsHtml;
+}
+
+function productCard(p, scope='store'){
+  let qty=getProductState(p).qty;
+  return `
+  <article class="card">
+    <div class="gallery-wrap" id="gallery-${scope}-${p.id}">${renderGallery(p, scope)}</div>
+    <div class="cardbody">
+      <h3>${esc(p.name)}</h3>
+      <div class="muted">${esc(p.cat)}</div>
+      <p style="font-size:13px;color:#555;margin:6px 0">${esc(p.description||'')}</p>
+      <div class="price">${p.discountEnabled&&computeDiscountAmount(p)>0?`<span style="text-decoration:line-through;color:#888;font-size:13px">${money(p.price)}</span> <b>${money(finalPrice(p))}</b> <span style="color:#a33;font-size:12px">${esc(formatDiscountBadge(p))}</span>`:money(p.price)}</div>
+      <div id="selectors-${scope}-${p.id}">${renderSetSelectors(p, scope)}</div>
+      <button id="addbtn-${scope}-${p.id}" class="add-btn ${qty===0?'secondary':''}" onclick="addCart(${p.id})">${qty===0?'تم إلغاء المنتج من السلة (0)':`أضيفي للسلة (${qty})`}</button>
+    </div>
+  </article>`;
+}
+
+function renderProducts(){
+  let list=data.products.filter(p=>selectedCat==='all' || p.cat===selectedCat);
+  let sale=list.filter(p=>p.discountEnabled&&computeDiscountAmount(p)>0);
+  let normal=list.filter(p=>!(p.discountEnabled&&computeDiscountAmount(p)>0));
+  document.getElementById('saleProducts').innerHTML=sale.map(p=>productCard(p,'store')).join('')||'';
+  document.getElementById('saleSection').style.display=sale.length?'block':'none';
+  document.getElementById('products').innerHTML=normal.map(p=>productCard(p,'store')).join('')||'<p class="muted">لا توجد منتجات في هذا القسم حالياً.</p>';
+}
+
+function addCart(id, opts={}){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let st=getProductState(p);
+  if(st.qty===0){
+    cart=cart.filter(c=>c.id!==id);
+    document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.n,0);
+    alert('تم إلغاء المنتج من السلة لأن العدد 0.');
+    return;
+  }
+
+  let hasAvailColor=(p.colors||[]).some(c=>c.available);
+  let hasAvailSize=(p.sizes||[]).some(s=>s.available);
+
+  for(let i=0;i<st.items.length;i++){
+    let it=st.items[i];
+    if(hasAvailColor && !it.color){alert(`اختاري اللون للقطعة رقم (${i+1}) أولاً.`);return;}
+    if(hasAvailSize && !it.size){alert(`اختاري المقاس للقطعة رقم (${i+1}) أولاً.`);return;}
+  }
+
+  let pickedImg = opts.pickedImage || getImgs(p)[photoIndexMap['store_'+id]||0] || '';
+
+  st.items.forEach(it=>{
+    let key=id+'|'+(it.size||'')+'|'+(it.color||'')+'|'+pickedImg;
+    let existing=cart.find(c=>c.key===key);
+    if(existing) existing.n+=1;
+    else cart.push({id,n:1,size:it.size||'',color:it.color||'',img:pickedImg,key});
+  });
+
+  document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.n,0);
+  if(!opts.silentNotice){
+    alert(`تمت إضافة ${st.qty} قطعة إلى السلة بنجاح.`);
+  }
+}
+
+function removeCartItem(index){
+  if(index<0 || index>=cart.length) return;
+  let removedId=cart[index].id;
+  cart.splice(index,1);
+  if(!cart.some(c=>c.id===removedId) && productSelections[removedId]){
+    productSelections[removedId].qty=0;
+    productSelections[removedId].items=[];
+    updateCardSelectors(removedId,'store');
+  }
+  document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.n,0);
+  showCart();
+}
+
+function changeCartItemQty(index, delta){
+  let item=cart[index];
+  if(!item) return;
+  let next=item.n+delta;
+  if(next<=0){
+    removeCartItem(index);
+    return;
+  }
+  item.n=next;
+  document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.n,0);
+  showCart();
+}
+
+function cartSubtotal(){
+  return cart.reduce((s,c)=>{
+    let p=data.products.find(x=>x.id===c.id);
+    return s+(p?finalPrice(p)*c.n:0);
+  },0);
+}
+
+function invoiceHtml(items,subtotal,shipping,total,allowRemove=false,govLabel=''){
+  return `<div class="panel" style="margin:12px 0"><h3>الفاتورة</h3><table><tr><th>المنتج</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th>${allowRemove?'<th>حذف</th>':''}</tr>${items.map((i,idx)=>`<tr>
+    <td>
+      <div style="display:flex;align-items:center;gap:8px">
+        ${i.img?`<img src="${esc(i.img)}" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0">`:''}
+        <div>
+          <b>${esc(i.name)}</b><br>
+          <small style="color:var(--gold)">${[i.color?'اللون: '+esc(i.color):'',i.size?'المقاس: '+esc(i.size):''].filter(Boolean).join(' | ')}</small>
+          ${i.discount>0?`<br><small style="color:#a33">${esc(i.discountLabel||('خصم '+money(i.discount)))}</small>`:''}
+        </div>
+      </div>
+    </td>
+    <td>
+      ${allowRemove?`<div style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="secondary sm" onclick="changeCartItemQty(${idx},-1)" title="تقليل العدد (0 للحذف)">-</button>
+        <b>${i.qty}</b>
+        <button type="button" class="secondary sm" onclick="changeCartItemQty(${idx},1)">+</button>
+      </div>`:i.qty}
+    </td>
+    <td>${money(i.price)}</td>
+    <td>${money(i.price*i.qty)}</td>
+    ${allowRemove?`<td><button type="button" class="danger sm" onclick="removeCartItem(${idx})" title="إلغاء المنتج من السلة">✕</button></td>`:''}
+  </tr>`).join('')}
+  <tr><td colspan="${allowRemove?4:3}">قيمة المنتجات</td><td><b>${money(subtotal)}</b></td></tr>
+  <tr><td colspan="${allowRemove?4:3}">مصاريف الشحن ${govLabel?`(${esc(govLabel)})`:''}</td><td><b>${govLabel?money(shipping):money(0)+' (اختاري المحافظة)'}</b></td></tr>
+  <tr style="background:#faf6f0"><th colspan="${allowRemove?4:3}">الإجمالي النهائي شامل الشحن</th><th style="color:var(--green);font-size:16px">${money(total)}</th></tr>
+  </table></div>`;
+}
+
+function onCartGovChange(val){
+  selectedGovForCart=val;
+  showCart();
+}
+
+function showCart(){
+  let items=cart.map(c=>{
+    let p=data.products.find(x=>x.id===c.id);
+    return p?{name:p.name,qty:c.n,price:finalPrice(p),discount:p.discountEnabled?computeDiscountAmount(p):0,discountLabel:p.discountEnabled?formatDiscountBadge(p):'',size:c.size,color:c.color,img:c.img||getImgs(p)[0]||''}:null;
+  }).filter(Boolean);
+  let subtotal=cartSubtotal();
+  let govs=Object.keys(data.settings.governorateShipping||{}).map(g=>g.trim()).filter(Boolean);
+  govs=[...new Set(govs)].sort((a,b)=>a.localeCompare(b,'ar'));
+  if(selectedGovForCart && !govs.includes(selectedGovForCart.trim())) selectedGovForCart='';
+  let shipping=selectedGovForCart ? shippingFor(selectedGovForCart) : 0;
+  let total=subtotal + shipping;
+
+  let govSelector = cart.length ? `
+    <div class="option-band" style="margin-top:8px">
+      <label>🚚 اختاري المحافظة لعرض الإجمالي شامل مصاريف الشحن:</label>
+      <select onchange="onCartGovChange(this.value)" style="margin-bottom:4px">
+        <option value="">-- اختاري المحافظة --</option>
+        ${govs.map(g=>`<option value="${esc(g)}" ${selectedGovForCart===g?'selected':''}>${esc(g)} (شحن ${money(shippingFor(g))})</option>`).join('')}
+      </select>
+    </div>
+  ` : '';
+
+  openModal('سلة المشتريات',`
+    ${cart.length ? govSelector : ''}
+    ${invoiceHtml(items,subtotal,shipping,total,true,selectedGovForCart)}
+    <p class="muted">يمكنكِ تقليل العدد إلى 0 أو الضغط على ✕ لإلغاء أي منتج من السلة دون إلغاء باقي الطلب.</p>
+    ${cart.length?`<div class="row"><button onclick="checkout()">إتمام الطلب (${money(total)})</button><button class="danger" onclick="clearCart()">إفراغ السلة</button></div>`:'<p>السلة فارغة</p>'}
+  `);
+}
+
+function clearCart(){
+  cart=[];
+  document.getElementById('cartCount').textContent='0';
+  closeModal();
+}
+
+function checkout(){
+  let items=cart.map(c=>{let p=data.products.find(x=>x.id===c.id);return p?{name:p.name,qty:c.n,price:finalPrice(p),discount:p.discountEnabled?computeDiscountAmount(p):0,discountLabel:p.discountEnabled?formatDiscountBadge(p):'',size:c.size,color:c.color,img:c.img||getImgs(p)[0]||''}:null}).filter(Boolean);
+  let subtotal=cartSubtotal();
+  let govs=[...new Set(Object.keys(data.settings.governorateShipping||{}).map(g=>g.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  let initialShipping=selectedGovForCart?shippingFor(selectedGovForCart):0;
+  let opts=govs.map(g=>`<option value="${esc(g)}" ${selectedGovForCart.trim()===g?'selected':''}>${esc(g)} (شحن ${money(shippingFor(g))})</option>`).join('');
+
+  openModal('بيانات الاستلام والفاتورة',`<form onsubmit="placeOrder(event)">
+    <label>اسم العميل بالكامل</label><input id="cname" required>
+    <label>رقم الموبايل</label><input id="cphone" required type="tel" inputmode="tel">
+    <label>رقم إضافي (اختياري)</label><input id="cphone2" type="tel" inputmode="tel">
+    <label>المحافظة (تُضاف مصاريف الشحن تلقائياً للإجمالي)</label>
+    <select id="cgov" required onchange="updateCheckoutShipping()"><option value="">اختاري المحافظة</option>${opts}</select>
+    <label>العنوان ومكان الاستلام بالتفصيل</label><textarea id="caddress" required rows="2" placeholder="المنطقة والشارع ورقم العقار والدور"></textarea>
+    <label>الوقت المناسب للاستلام</label><input id="ctime" required placeholder="مثال: من 5 إلى 9 مساءً">
+    <label>ملاحظات إضافية (اختياري)</label><textarea id="cnote" rows="2"></textarea>
+    <div id="checkoutInvoice">${invoiceHtml(items,subtotal,initialShipping,subtotal+initialShipping,false,selectedGovForCart)}</div>
+    <button type="submit" id="confirmOrderBtn" style="width:100%">تأكيد الطلب — الإجمالي ${money(subtotal+initialShipping)}</button>
+  </form>`);
+}
+
+function updateCheckoutShipping(){
+  let g=document.getElementById('cgov').value;
+  selectedGovForCart=g;
+  let shipping=shippingFor(g);
+  let items=cart.map(c=>{let p=data.products.find(x=>x.id===c.id);return p?{name:p.name,qty:c.n,price:finalPrice(p),discount:p.discountEnabled?computeDiscountAmount(p):0,discountLabel:p.discountEnabled?formatDiscountBadge(p):'',size:c.size,color:c.color,img:c.img||getImgs(p)[0]||''}:null}).filter(Boolean);
+  let subtotal=cartSubtotal();
+  let total=subtotal+shipping;
+  document.getElementById('checkoutInvoice').innerHTML=invoiceHtml(items,subtotal,shipping,total,false,g);
+  let btn=document.getElementById('confirmOrderBtn');
+  if(btn) btn.textContent=`تأكيد الطلب — الإجمالي شامل الشحن ${money(total)}`;
+}
+
+function placeOrder(e){
+  e.preventDefault();if(!cart.length)return;
+  let items=cart.map(c=>{let p=data.products.find(x=>x.id===c.id);return p?{id:p.id,name:p.name,qty:c.n,price:finalPrice(p),originalPrice:p.price,discount:p.discountEnabled?computeDiscountAmount(p):0,discountLabel:p.discountEnabled?formatDiscountBadge(p):'',size:c.size,color:c.color,img:c.img||getImgs(p)[0]||''}:null}).filter(Boolean);
+  let governorate=document.getElementById('cgov').value;
+  let subtotal=items.reduce((s,i)=>s+i.price*i.qty,0);
+  let shipping=shippingFor(governorate);
+  let orderId=Date.now();
+  data.orders.unshift({
+    id:orderId,
+    date:new Date().toLocaleString('ar-EG'),
+    name:document.getElementById('cname').value,
+    phone:document.getElementById('cphone').value,
+    phone2:document.getElementById('cphone2').value,
+    governorate,
+    address:document.getElementById('caddress').value,
+    availableTime:document.getElementById('ctime').value,
+    note:document.getElementById('cnote').value,
+    items,
+    subtotal,
+    shipping,
+    total:subtotal+shipping,
+    status:'جديد'
+  });
+  myOrderIds.unshift(orderId);
+  cart=[];
+  save();
+  document.getElementById('cartCount').textContent='0';
+  updateMyOrdersBadge();
+  closeModal();
+  renderProducts();
+  alert(`تم تسجيل طلبك بنجاح! الإجمالي شامل الشحن: ${money(subtotal+shipping)}. يمكنكِ متابعة طلباتك في أي وقت من زر "طلباتي".`);
+}
+
+/* ====== صفحة طلباتي للعميل ليرجع ويشوف الأوردرات المطلوبة ====== */
+function showMyOrders(){
+  let mine=getCustomerOrders();
+  if(!mine.length){
+    openModal('طلباتي السابقة',`
+      <p class="muted">لا توجد طلبات مسجلة على هذا الجهاز حتى الآن.</p>
+      <div class="option-band">
+        <label>هل طلبتِ برقم موبايلك من جهاز آخر؟ ابحثي برقم الموبايل لعرض طلباتك:</label>
+        <div class="row">
+          <input id="lookupPhoneInput" type="tel" placeholder="أدخلي رقم الموبايل" style="margin:0">
+          <button type="button" style="flex:0 0 auto" onclick="lookupOrdersByPhone()">بحث</button>
+        </div>
+      </div>
+    `);
+    return;
+  }
+
+  let listHtml=mine.map(o=>`
+    <div class="order-card">
+      <div class="row" style="margin-bottom:8px">
+        <div>
+          <b>طلب رقم #${String(o.id).slice(-5)}</b>
+          <div class="muted">${esc(o.date)}</div>
+        </div>
+        <div style="text-align:left">
+          <span class="status-badge" style="background:${o.status==='ملغي'?'var(--red)':'var(--ink)'}">${esc(o.status)}</span>
+          ${(o.status==='جديد' || o.status==='قيد التجهيز')
+            ? `<div style="margin-top:6px"><button type="button" class="danger sm" onclick="customerCancelOrder(${o.id})">إلغاء الطلب</button></div>`
+            : ''}
+        </div>
+      </div>
+      ${o.cancelReason?`<div style="color:var(--red);font-size:12px;margin-bottom:6px"><b>سبب الإلغاء:</b> ${esc(o.cancelReason)}</div>`:''}
+      <div style="font-size:13px;margin-bottom:8px">
+        <b>الاسم:</b> ${esc(o.name)} · <b>الموبايل:</b> ${esc(o.phone)}<br>
+        <b>العنوان:</b> ${esc(o.governorate)} - ${esc(o.address)}
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:8px;border:1px solid #eee5dc">
+        ${o.items.map(i=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed #eee">
+            <div style="display:flex;align-items:center;gap:8px">
+              ${i.img?`<img src="${esc(i.img)}" style="width:36px;height:36px;object-fit:cover;border-radius:5px">`:''}
+              <div>
+                <b>${esc(i.name)}</b> × ${i.qty}
+                <div class="muted" style="font-size:11px">${[i.color?'اللون: '+esc(i.color):'',i.size?'المقاس: '+esc(i.size):''].filter(Boolean).join(' | ')}</div>
+              </div>
+            </div>
+            <b>${money(i.price*i.qty)}</b>
+          </div>
+        `).join('')}
+        <div style="padding-top:8px;font-size:13px">
+          <div class="row"><span>قيمة المنتجات:</span><span style="text-align:left">${money(o.subtotal)}</span></div>
+          <div class="row"><span>مصاريف الشحن (${esc(o.governorate)}):</span><span style="text-align:left">${money(o.shipping)}</span></div>
+          <div class="row" style="margin-top:4px;color:var(--green);font-size:15px"><b>الإجمالي النهائي شامل الشحن:</b><b style="text-align:left">${money(o.total)}</b></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  openModal('طلباتي المطلوبة ('+mine.length+')', `
+    <p class="muted">هذه قائمة بجميع الطلبات التي قمتِ بطلبها وحالتها الحالية:</p>
+    ${listHtml}
+  `);
+}
+
+function customerCancelOrder(id){
+  let o=data.orders.find(x=>x.id===id); if(!o)return;
+  if(o.status!=='جديد' && o.status!=='قيد التجهيز'){
+    alert('لا يمكن إلغاء الطلب بعد شحنه أو تسليمه.');
+    return;
+  }
+  if(!confirm(`هل أنت متأكدة من إلغاء الطلب رقم #${String(o.id).slice(-5)}؟`))return;
+  let reason=prompt('سبب الإلغاء (اختياري):','إلغاء من العميل');
+  o.status='ملغي';
+  o.cancelledBy='customer';
+  o.cancelReason=(reason && reason.trim()) ? reason.trim() : 'إلغاء من العميل';
+  save();
+  if(currentUser && !document.getElementById('admin').classList.contains('hidden')){
+    refreshAdmin();
+  }
+  showMyOrders();
+  alert('تم إلغاء طلبك بنجاح.');
+}
+
+function lookupOrdersByPhone(){
+  let ph=(document.getElementById('lookupPhoneInput')?.value||'').trim();
+  if(!ph){alert('أدخلي رقم الموبايل أولاً.');return;}
+  let found=data.orders.filter(o=>(o.phone||'').includes(ph) || (o.phone2||'').includes(ph));
+  if(!found.length){alert('لم يتم العثور على طلبات بهذا الرقم.');return;}
+  found.forEach(o=>{ if(!myOrderIds.includes(o.id)) myOrderIds.push(o.id); });
+  save();
+  updateMyOrdersBadge();
+  showMyOrders();
+}
+
+function openModal(title,content){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML=content;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+
+/* ====== الإدارة وصلاحيات كل خانة ====== */
+function openLogin(){openModal('دخول الإدارة',`<label>اسم المستخدم</label><input id="loginUser" autocomplete="username"><label>كلمة المرور</label><input id="pass" type="password" autocomplete="current-password"><button onclick="login()">دخول</button>`)}
+function login(){
+  let u=document.getElementById('loginUser').value.trim(),pw=document.getElementById('pass').value;
+  let a=accounts.find(x=>x.username===u&&x.password===pw);
+  if(!a){alert('اسم المستخدم أو كلمة المرور غير صحيحين');return}
+  a.permissions=normalizePerms(a.permissions);
+  currentUser=a;closeModal();
+  document.getElementById('store').classList.add('hidden');
+  document.getElementById('admin').classList.remove('hidden');
+  syncHeaderVisibility();
+  applyPermissions();
+  initAddFormRows();
+  refreshAdmin();
+}
+function logout(){
+  currentUser=null;
+  document.getElementById('admin').classList.add('hidden');
+  document.getElementById('store').classList.remove('hidden');
+  syncHeaderVisibility();
+  history.replaceState(null,'',location.pathname+location.search);
+}
+function can(k){
+  if(!currentUser) return false;
+  if(currentUser.role==='super') return true;
+  let perms=normalizePerms(currentUser.permissions);
+  return !!perms[k];
+}
+
+function applyPermissions(){
+  const tabToPerm={
+    overview:'overview',
+    manage:'manage',
+    discountsPage:'discounts',
+    adsList:'adsList',
+    previewPosts:'previewPosts',
+    colorsPage:'colors',
+    shippingPage:'shipping',
+    orders:'orders',
+    collected:'collected',
+    cancelled:'cancelled',
+    reports:'reports',
+    users:'users'
+  };
+  let firstAllowedBtn=null;
+  Object.entries(tabToPerm).forEach(([tabId,pKey])=>{
+    let btn=document.querySelector(`.admin-sidebar button[data-tab="${tabId}"]`);
+    let allowed=can(pKey);
+    if(btn){
+      btn.classList.toggle('hidden',!allowed);
+      if(allowed && !firstAllowedBtn) firstAllowedBtn=btn;
+    }
+    let sec=document.getElementById(tabId);
+    if(sec && !allowed) sec.classList.add('hidden');
+  });
+
+  if(firstAllowedBtn){
+    let activeBtn=document.querySelector('.admin-sidebar button.active:not(.hidden)');
+    if(!activeBtn){
+      let targetTab=firstAllowedBtn.getAttribute('data-tab');
+      tab(targetTab, firstAllowedBtn);
+    }
+  }
+}
+
+function tab(id,b){
+  const tabToPerm={
+    overview:'overview',
+    manage:'manage',
+    discountsPage:'discounts',
+    adsList:'adsList',
+    previewPosts:'previewPosts',
+    colorsPage:'colors',
+    shippingPage:'shipping',
+    orders:'orders',
+    collected:'collected',
+    cancelled:'cancelled',
+    reports:'reports',
+    users:'users'
+  };
+  if(!can(tabToPerm[id])) return;
+  document.querySelectorAll('.adminTab').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.admin-sidebar button').forEach(x=>x.classList.remove('active'));
+  if(b) b.classList.add('active');
+  refreshAdmin();
+}
+
+/* ====== قسم الخصومات (SALE) وتفعيل الخصم (مبلغ أو نسبة) لأي منتج ====== */
+function previewDiscountRow(id){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let type=document.getElementById('discType-'+id)?.value||'amount';
+  let raw=Number(document.getElementById('discAmt-'+id)?.value)||0;
+  let enabled=!!document.getElementById('discOn-'+id)?.checked;
+  let tempObj={price:p.price,discountType:type,discount:raw};
+  let off=enabled?computeDiscountAmount(tempObj):0;
+  let after=Math.max(0,+(Number(p.price)-off).toFixed(2));
+  let afterEl=document.getElementById('discAfter-'+id);
+  let unitEl=document.getElementById('discUnitHint-'+id);
+  if(afterEl) afterEl.textContent=money(after);
+  if(unitEl) unitEl.textContent=type==='percent'?`نسبة % (خصم ${money(computeDiscountAmount(tempObj))})`:'مبلغ بالجنيه (ج.م)';
+}
+
+function discountsHtml(){
+  if(!data.products.length) return '<p class="muted">لا توجد منتجات لإضافة خصم عليها.</p>';
+  return `<table>
+    <tr><th>المنتج</th><th>السعر الأساسي</th><th>نوع الخصم</th><th>قيمة الخصم</th><th>السعر بعد الخصم</th><th>حالة SALE</th><th>حفظ</th></tr>
+    ${data.products.map(p=>{
+      let discType=p.discountType==='percent'?'percent':'amount';
+      let discVal=Number(p.discount)||0;
+      let off=computeDiscountAmount(p);
+      let isOn=!!p.discountEnabled && off>0;
+      let after=Math.max(0,+(Number(p.price)-(isOn?off:0)).toFixed(2));
+      return `<tr>
+        <td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.cat)}</small></td>
+        <td><b>${money(p.price)}</b></td>
+        <td>
+          <select id="discType-${p.id}" onchange="previewDiscountRow(${p.id})" style="width:125px;margin:0">
+            <option value="amount" ${discType==='amount'?'selected':''}>مبلغ (ج.م)</option>
+            <option value="percent" ${discType==='percent'?'selected':''}>نسبة (%)</option>
+          </select>
+        </td>
+        <td>
+          <input id="discAmt-${p.id}" type="number" min="0" step="any" value="${discVal}" oninput="previewDiscountRow(${p.id})" style="width:105px;margin:0">
+          <div id="discUnitHint-${p.id}" class="muted" style="font-size:11px;margin-top:2px">${discType==='percent'?`نسبة % (خصم ${money(off)})`:'مبلغ بالجنيه (ج.م)'}</div>
+        </td>
+        <td><b id="discAfter-${p.id}" style="color:var(--green)">${money(after)}</b></td>
+        <td>
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+            <input id="discOn-${p.id}" type="checkbox" ${p.discountEnabled?'checked':''} onchange="previewDiscountRow(${p.id})" style="width:auto;margin:0">
+            <span style="color:${isOn?'var(--green)':'var(--muted)'}">${isOn?'مفعّل في SALE':'غير مفعّل'}</span>
+          </label>
+        </td>
+        <td><button class="gold sm" onclick="saveProductDiscount(${p.id})">تطبيق الخصم</button></td>
+      </tr>`;
+    }).join('')}
+  </table>`;
+}
+
+function saveProductDiscount(id){
+  if(!can('discounts'))return;
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let type=document.getElementById('discType-'+id).value==='percent'?'percent':'amount';
+  let val=Number(document.getElementById('discAmt-'+id).value)||0;
+  let enabled=document.getElementById('discOn-'+id).checked;
+
+  if(val<0){
+    alert('قيمة الخصم يجب أن تكون أكبر من أو تساوي 0.');
+    return;
+  }
+  if(type==='percent' && val>100){
+    alert('النسبة المئوية يجب أن تكون بين 0 و 100%.');
+    return;
+  }
+  if(type==='amount' && val>Number(p.price)){
+    alert('مبلغ الخصم يجب أن يكون أقل من أو يساوي سعر المنتج.');
+    return;
+  }
+  let computed=computeDiscountAmount({price:p.price,discountType:type,discount:val});
+  if(enabled && computed<=0){
+    alert('أدخلي قيمة خصم أكبر من 0 لتفعيل الخصم في قسم SALE.');
+    return;
+  }
+  p.discountType=type;
+  p.discount=val;
+  p.discountEnabled=enabled;
+  save();
+  refreshAdmin();
+  renderProducts();
+  let label=type==='percent'?`${val}% (${money(computed)})`:money(computed);
+  alert(enabled ? `تم تفعيل خصم ${label} على (${p.name}) وسيظهر في قسم SALE.` : `تم إلغاء تفعيل الخصم على (${p.name}).`);
+}
+
+/* ====== إدارة المحافظات ومصاريف الشحن للأدمن ====== */
+function addOrUpdateGovernorate(){
+  if(!can('shipping'))return;
+  let gov=document.getElementById('newGovName').value.trim();
+  let feeStr=document.getElementById('newGovFee').value;
+  let fee=Number(feeStr);
+  if(!gov || feeStr==='' || !Number.isFinite(fee) || fee<0){
+    alert('أدخلي اسم المحافظة ومبلغ الشحن بشكل صحيح.');return;
+  }
+  data.settings.governorateShipping[gov]=fee;
+  document.getElementById('newGovName').value='';
+  document.getElementById('newGovFee').value='';
+  save();
+  refreshAdmin();
+}
+
+function editGovernorateFee(gov){
+  if(!can('shipping'))return;
+  let cur=shippingFor(gov);
+  let val=prompt(`أدخلي مبلغ الشحن الجديد لمحافظة (${gov}) بالجنيه:`, cur);
+  if(val===null)return;
+  let fee=Number(val);
+  if(val.trim()==='' || !Number.isFinite(fee) || fee<0){alert('مبلغ الشحن غير صحيح.');return;}
+  data.settings.governorateShipping[gov]=fee;
+  save();
+  refreshAdmin();
+}
+
+function deleteGovernorate(gov){
+  if(!can('shipping'))return;
+  if(confirm(`حذف محافظة (${gov}) من قائمة الشحن؟`)){
+    delete data.settings.governorateShipping[gov];
+    save();
+    refreshAdmin();
+  }
+}
+
+function governoratesHtml(){
+  let entries=Object.entries(data.settings.governorateShipping||{}).sort((a,b)=>a[0].localeCompare(b[0],'ar'));
+  if(!entries.length) return '<p class="muted">لا توجد محافظات مضافة بعد. أضيفي محافظة ومبلغ الشحن من الأعلى.</p>';
+  return `<table>
+    <tr><th>المحافظة</th><th>مصاريف الشحن</th><th>إجراءات</th></tr>
+    ${entries.map(([g,fee])=>`<tr>
+      <td><b>${esc(g)}</b></td>
+      <td><b style="color:var(--gold)">${money(fee)}</b></td>
+      <td>
+        <button class="secondary sm" onclick="editGovernorateFee('${esc(g)}')">تعديل المبلغ</button>
+        <button class="danger sm" onclick="deleteGovernorate('${esc(g)}')">حذف</button>
+      </td>
+    </tr>`).join('')}
+  </table>`;
+}
+
+/* ====== صفوف المقاسات والألوان الديناميكية ====== */
+function addSizeRow(containerId, name='', available=true){
+  let div=document.createElement('div');
+  div.className='dyn-row';
+  div.innerHTML=`
+    <input class="sz-name" value="${esc(name)}" placeholder="المقاس (مثال: S أو 38)">
+    <select class="sz-avail" style="width:130px">
+      <option value="true" ${available?'selected':''}>متوفر</option>
+      <option value="false" ${!available?'selected':''}>غير متوفر</option>
+    </select>
+    <button type="button" class="danger sm" style="flex:0 0 auto" onclick="this.parentElement.remove()">×</button>
+  `;
+  document.getElementById(containerId).appendChild(div);
+}
+
+function addProductColorRow(containerId, name='', available=true){
+  let div=document.createElement('div');
+  div.className='dyn-row';
+  let opts=data.masterColors.map(c=>`<option value="${esc(c.name)}">`).join('');
+  let listId='clist-'+Math.random().toString(36).slice(2,7);
+  div.innerHTML=`
+    <input class="col-name" list="${listId}" value="${esc(name)}" placeholder="اسم اللون">
+    <datalist id="${listId}">${opts}</datalist>
+    <select class="col-avail" style="width:130px">
+      <option value="true" ${available?'selected':''}>متوفر</option>
+      <option value="false" ${!available?'selected':''}>غير متوفر</option>
+    </select>
+    <button type="button" class="danger sm" style="flex:0 0 auto" onclick="this.parentElement.remove()">×</button>
+  `;
+  document.getElementById(containerId).appendChild(div);
+}
+
+function initAddFormRows(){
+  let sBox=document.getElementById('addSizesList');
+  let cBox=document.getElementById('addColorsList');
+  if(sBox && !sBox.children.length){ addSizeRow('addSizesList','S',true); addSizeRow('addSizesList','M',true); }
+  if(cBox && !cBox.children.length){ addProductColorRow('addColorsList','أسود',true); addProductColorRow('addColorsList','أبيض',true); }
+}
+
+function readDynamicRows(containerId, nameClass, availClass){
+  let rows=[...document.querySelectorAll(`#${containerId} .dyn-row`)];
+  return rows.map(r=>({
+    name: r.querySelector('.'+nameClass).value.trim(),
+    available: r.querySelector('.'+availClass).value==='true'
+  })).filter(x=>x.name);
+}
+
+async function addProduct(){
+  if(!can('manage'))return;
+  let name=document.getElementById('pname').value.trim();
+  let price=+document.getElementById('pprice').value;
+  if(!name || !document.getElementById('pprice').value || price<0){
+    alert('أدخلي اسم المنتج والسعر بشكل صحيح.');return;
+  }
+  const files=[...(document.getElementById('pimgFiles').files||[])];
+  const images=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('تعذر قراءة إحدى الصور'));
+    reader.readAsDataURL(file);
+  }))).catch(()=>{alert('حصلت مشكلة أثناء قراءة الصور.');return null;});
+  if(images===null)return;
+
+  let sizes=readDynamicRows('addSizesList','sz-name','sz-avail');
+  let colors=readDynamicRows('addColorsList','col-name','col-avail');
+
+  data.products.unshift({
+    id:Date.now(),
+    name,
+    description:document.getElementById('pdesc').value,
+    cat:document.getElementById('pcat').value,
+    price,
+    discount:0,
+    discountEnabled:false,
+    sizes,
+    colors,
+    img:images[0]||'',
+    images
+  });
+
+  try{save();}
+  catch(err){data.products.shift();alert('مساحة التخزين في المتصفح لا تكفي للصور. جرّبي صورًا أصغر أو عددًا أقل.');return;}
+
+  ['pname','pdesc','pprice'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pimgFiles').value='';
+  document.getElementById('addImgPreview').innerHTML='';
+  document.getElementById('addSizesList').innerHTML='';
+  document.getElementById('addColorsList').innerHTML='';
+  initAddFormRows();
+  refreshAdmin();renderProducts();
+  alert('تم نشر الإعلان بنجاح! يمكنكِ إضافة خصم له من خانة "إضافة خصومات (SALE)".');
+}
+
+/* ====== صفحة إضافة الألوان ====== */
+function addGlobalColor(){
+  if(!can('colors'))return;
+  let name=document.getElementById('globalColorName').value.trim();
+  let available=document.getElementById('globalColorAvail').value==='true';
+  if(!name){alert('اكتبي اسم اللون أولاً.');return;}
+  let existing=data.masterColors.find(c=>c.name===name);
+  if(existing) existing.available=available;
+  else data.masterColors.push({name,available});
+  document.getElementById('globalColorName').value='';
+  save();refreshAdmin();
+}
+
+function toggleGlobalColor(idx){
+  if(!can('colors'))return;
+  data.masterColors[idx].available=!data.masterColors[idx].available;
+  save();refreshAdmin();
+}
+
+function deleteGlobalColor(idx){
+  if(!can('colors'))return;
+  data.masterColors.splice(idx,1);
+  save();refreshAdmin();
+}
+
+function globalColorsHtml(){
+  if(!data.masterColors.length) return '<p class="muted">لا توجد ألوان مضافة بعد.</p>';
+  return `<table>
+    <tr><th>اللون</th><th>الحالة</th><th>تغيير الحالة / حذف</th></tr>
+    ${data.masterColors.map((c,i)=>`<tr>
+      <td><b>${esc(c.name)}</b></td>
+      <td><b style="color:${c.available?'var(--green)':'var(--red)'}">${c.available?'متوفر':'غير متوفر'}</b></td>
+      <td>
+        <button class="secondary sm" onclick="toggleGlobalColor(${i})">تغيير إلى ${c.available?'غير متوفر':'متوفر'}</button>
+        <button class="danger sm" onclick="deleteGlobalColor(${i})">حذف</button>
+      </td>
+    </tr>`).join('')}
+  </table>`;
+}
+
+/* ====== صفحة الإعلانات المنشورة والتعديل الكامل ====== */
+function productHtml(){
+  if(!data.products.length) return '<p class="muted">لا توجد إعلانات منشورة حتى الآن.</p>';
+  return `<table>
+    <tr><th>الإعلان / المنتج</th><th>الصور</th><th>السعر والخصم</th><th>المقاسات</th><th>الألوان</th><th>إجراءات</th></tr>
+    ${data.products.map(p=>{
+      let imgs=getImgs(p);
+      return `<tr>
+      <td>
+        <b>${esc(p.name)}</b><br>
+        <small class="muted">${esc(p.cat)}</small>
+        ${p.description?`<br><small>${esc(p.description)}</small>`:''}
+      </td>
+      <td>${imgs.length?`${imgs.length} صور`:'<span class="muted">بدون صور</span>'}</td>
+      <td>
+        <div>السعر: <b>${money(p.price)}</b></div>
+        ${p.discountEnabled&&p.discount>0?`<div style="color:var(--green);font-size:12px">بعد الخصم: <b>${money(finalPrice(p))}</b> (خصم ${money(p.discount)})</div>`:'<div class="muted" style="font-size:12px">بدون خصم</div>'}
+      </td>
+      <td style="font-size:12px">${sizeText(p)}</td>
+      <td style="font-size:12px">${colorText(p)}</td>
+      <td>
+        <button class="gold sm" onclick="openEditAdModal(${p.id})" style="margin-bottom:4px;width:100%">✏️ تعديل الإعلان</button>
+        <button class="danger sm" onclick="delProduct(${p.id})" style="width:100%">حذف</button>
+      </td>
+    </tr>`}).join('')}
+  </table>`;
+}
+
+function openEditAdModal(id){
+  if(!can('adsList'))return;
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let existingImgs=getImgs(p);
+  let html=`
+    <div>
+      <label>اسم المنتج</label>
+      <input id="editName" value="${esc(p.name)}">
+      <div class="row">
+        <div>
+          <label>القسم</label>
+          <select id="editCat">
+            <option ${p.cat==='ملابس'?'selected':''}>ملابس</option>
+            <option ${p.cat==='أحذية'?'selected':''}>أحذية</option>
+          </select>
+        </div>
+        <div>
+          <label>السعر الأساسي (جنيه)</label>
+          <input id="editPrice" type="number" min="0" value="${p.price}">
+        </div>
+      </div>
+      <div class="row" style="background:#faf6f0;padding:8px;border-radius:8px;margin-bottom:10px">
+        <label style="display:flex;align-items:center;gap:6px;margin:0">
+          <input id="editDiscOn" type="checkbox" ${p.discountEnabled?'checked':''} style="width:auto;margin:0"> تفعيل الخصم (SALE)
+        </label>
+        <div>
+          <label>نوع الخصم</label>
+          <select id="editDiscType" style="margin:0">
+            <option value="amount" ${(p.discountType||'amount')==='amount'?'selected':''}>مبلغ (ج.م)</option>
+            <option value="percent" ${p.discountType==='percent'?'selected':''}>نسبة (%)</option>
+          </select>
+        </div>
+        <div>
+          <label>قيمة الخصم</label>
+          <input id="editDiscVal" type="number" min="0" step="any" value="${Number(p.discount)||0}" style="margin:0">
+        </div>
+      </div>
+      <label>وصف المنتج</label>
+      <textarea id="editDesc" rows="2">${esc(p.description||'')}</textarea>
+
+      <div class="panel" style="background:#fdfbf8;padding:12px">
+        <div class="row" style="margin-bottom:6px">
+          <label style="margin:0">المقاسات وحالتها</label>
+          <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="addSizeRow('editSizesList')">+ مقاس</button>
+        </div>
+        <div id="editSizesList"></div>
+      </div>
+
+      <div class="panel" style="background:#fdfbf8;padding:12px">
+        <div class="row" style="margin-bottom:6px">
+          <label style="margin:0">الألوان وحالتها</label>
+          <button type="button" class="secondary sm" style="flex:0 0 auto" onclick="addProductColorRow('editColorsList')">+ لون</button>
+        </div>
+        <div id="editColorsList"></div>
+      </div>
+
+      <label>إضافة / استبدال صور الإعلان (يمكن اختيار أكثر من صورة)</label>
+      <input id="editImgFiles" type="file" accept="image/*" multiple>
+      ${existingImgs.length?`<div class="muted" style="font-size:12px">الصور الحالية (${existingImgs.length}): إذا لم تختاري صوراً جديدة سيتم الاحتفاظ بالصور الحالية.</div>`:''}
+
+      <button class="gold" style="width:100%;margin-top:8px" onclick="saveEditedAd(${p.id})">حفظ التعديلات</button>
+    </div>
+  `;
+  openModal('تعديل الإعلان: '+p.name, html);
+  (p.sizes||[]).forEach(s=>addSizeRow('editSizesList',s.name,s.available));
+  (p.colors||[]).forEach(c=>addProductColorRow('editColorsList',c.name,c.available));
+}
+
+async function saveEditedAd(id){
+  let p=data.products.find(x=>x.id===id); if(!p)return;
+  let name=document.getElementById('editName').value.trim();
+  let price=Number(document.getElementById('editPrice').value);
+  let discOn=document.getElementById('editDiscOn').checked;
+  let discType=document.getElementById('editDiscType').value==='percent'?'percent':'amount';
+  let discVal=Number(document.getElementById('editDiscVal').value)||0;
+
+  if(!name || price<0){alert('أدخلي اسم المنتج والسعر بشكل صحيح.');return;}
+  if(discVal<0 || (discType==='percent' && discVal>100) || (discType==='amount' && discVal>price)){
+    alert('قيمة الخصم غير صحيحة مقارنة بالسعر أو النسبة.');
+    return;
+  }
+
+  const files=[...(document.getElementById('editImgFiles').files||[])];
+  if(files.length){
+    const images=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>reject();
+      reader.readAsDataURL(file);
+    }))).catch(()=>{alert('تعذر قراءة الصور الجديدة.');return null;});
+    if(images===null)return;
+    p.images=images;
+    p.img=images[0]||'';
+  }
+
+  p.name=name;
+  p.cat=document.getElementById('editCat').value;
+  p.price=price;
+  p.discountEnabled=discOn;
+  p.discountType=discType;
+  p.discount=discOn?discVal:0;
+  p.description=document.getElementById('editDesc').value;
+  p.sizes=readDynamicRows('editSizesList','sz-name','sz-avail');
+  p.colors=readDynamicRows('editColorsList','col-name','col-avail');
+
+  delete productSelections[p.id];
+  delete photoIndexMap['store_'+p.id];
+  delete photoIndexMap['admin_'+p.id];
+
+  try{save();}catch(e){alert('مساحة التخزين ممتلئة.');return;}
+  closeModal();
+  refreshAdmin();
+  renderProducts();
+  alert('تم حفظ تعديلات الإعلان بنجاح.');
+}
+
+function delProduct(id){
+  if(!can('adsList'))return;
+  if(confirm('هل أنت متأكدة من حذف هذا الإعلان؟')){
+    data.products=data.products.filter(p=>p.id!==id);
+    save();refreshAdmin();renderProducts();
+  }
+}
+
+function refreshAdmin(){
+  if(!currentUser)return;
+  let total=data.orders.reduce((s,o)=>s+(Number(o.total)||0),0);
+  let sold=data.orders.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.qty,0),0);
+  let activeOrders=data.orders.filter(o=>o.status!=='ملغي');
+  let cancelledOrders=data.orders.filter(o=>o.status==='ملغي');
+  let activeTotal=activeOrders.reduce((s,o)=>s+(Number(o.total)||0),0);
+  let activeSold=activeOrders.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.qty,0),0);
+  let collected=data.orders.filter(o=>o.status==='تم التحصيل');
+  let collectedTotal=collected.reduce((s,o)=>s+(Number(o.total)||0),0);
+
+  document.getElementById('stats').innerHTML=[
+    ['عدد الإعلانات',data.products.length],
+    ['الطلبات النشطة',activeOrders.length],
+    ['قيمة الطلبات النشطة',money(activeTotal)],
+    ['الطلبات المحصلة',collected.length],
+    ['مبيعات محصلة',money(collectedTotal)],
+    ['الطلبات الملغاة',cancelledOrders.length],
+    ['قطع مطلوبة',activeSold]
+  ].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');
+
+  document.getElementById('recentOrders').innerHTML=ordersHtml(activeOrders.slice(0,5));
+  document.getElementById('discountsTable').innerHTML=discountsHtml();
+  document.getElementById('productTable').innerHTML=productHtml();
+  document.getElementById('adminPreviewCards').innerHTML=data.products.map(p=>productCard(p,'admin')).join('')||'<p class="muted">لا توجد منشورات بعد.</p>';
+  document.getElementById('globalColorsTable').innerHTML=globalColorsHtml();
+  document.getElementById('governoratesTable').innerHTML=governoratesHtml();
+  document.getElementById('orderTable').innerHTML=ordersHtml(activeOrders);
+  document.getElementById('collectedOrderTable').innerHTML=ordersHtml(collected);
+  document.getElementById('cancelledOrderTable').innerHTML=ordersHtml(cancelledOrders,{isCancelledTab:true});
+
+  let collectedItems=collected.flatMap(o=>o.items);
+  let collectedSales=collectedItems.reduce((s,i)=>s+i.price*i.qty,0);
+  let byProduct={};
+  collectedItems.forEach(i=>{
+    byProduct[i.name]=byProduct[i.name]||{qty:0,sales:0};
+    byProduct[i.name].qty+=i.qty;
+    byProduct[i.name].sales+=i.price*i.qty;
+  });
+
+  document.getElementById('reportStats').innerHTML=[
+    ['إجمالي الطلبات',data.orders.length],
+    ['الطلبات النشطة',activeOrders.length],
+    ['الطلبات المحصلة',collected.length],
+    ['الطلبات الملغاة',cancelledOrders.length],
+    ['قيمة المنتجات المحصلة',money(collectedSales)],
+    ['إجمالي الشحن المحصل',money(collected.reduce((s,o)=>s+(Number(o.shipping)||0),0))],
+    ['إجمالي المبيعات المحصلة',money(collectedTotal)]
+  ].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('')+
+  `<div style="grid-column:1/-1"><h3 style="margin:18px 0 8px">تقرير المنتجات المحصلة</h3><table><tr><th>المنتج</th><th>الكمية المحصلة</th><th>قيمة المبيعات</th></tr>${Object.entries(byProduct).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.qty}</td><td>${money(v.sales)}</td></tr>`).join('')||'<tr><td colspan="3">لا توجد منتجات محصلة بعد</td></tr>'}</table></div>`;
+
+  if(can('users'))document.getElementById('usersTable').innerHTML=usersHtml();
+}
+
+function ordersHtml(list, opts={}){
+  return list.length?`<table><tr><th>رقم الطلب</th><th>العميل وبيانات الاستلام</th><th>المنتجات والألوان</th><th>الفاتورة</th><th>الحالة</th><th>إجراءات</th></tr>${list.map(o=>{
+    let subtotal=Number(o.subtotal??o.items.reduce((s,i)=>s+i.price*i.qty,0));
+    let shipping=Number(o.shipping)||0;
+    let total=Number(o.total)||subtotal+shipping;
+    let isCancelled=o.status==='ملغي';
+    return `<tr>
+      <td><b>#${String(o.id).slice(-5)}</b><br><small class="muted">${esc(o.date||'')}</small></td>
+      <td><b>${esc(o.name)}</b><br><small>موبايل: ${esc(o.phone)}</small>${o.phone2?`<br><small>رقم إضافي: ${esc(o.phone2)}</small>`:''}<br><small>${esc(o.governorate||'')} - ${esc(o.address)}</small>${o.availableTime?`<br><small>وقت الاستلام: ${esc(o.availableTime)}</small>`:''}${o.note?`<br><small>ملاحظات: ${esc(o.note)}</small>`:''}${o.cancelReason?`<br><small style="color:var(--red)">سبب الإلغاء: ${esc(o.cancelReason)}</small>`:''}</td>
+      <td>${o.items.map(i=>`<div><b>${esc(i.name)}</b> × ${i.qty}<br><small style="color:var(--gold)">${[i.color?'اللون: '+esc(i.color):'',i.size?'المقاس: '+esc(i.size):''].filter(Boolean).join(' | ')}</small> — ${money(i.price*i.qty)}</div>`).join('<hr style="border:0;border-top:1px dashed #eee;margin:4px 0">')}</td>
+      <td>المنتجات: ${money(subtotal)}<br>الشحن: ${money(shipping)}<br><b>الإجمالي: ${money(total)}</b></td>
+      <td>
+        <span class="status-badge" style="background:${isCancelled?'var(--red)':(o.status==='تم التحصيل'?'var(--green)':'var(--ink)')}">${esc(o.status)}</span>
+      </td>
+      <td style="min-width:145px">
+        <select onchange="setStatus(${o.id},this.value)" style="margin:0 0 6px;padding:6px">
+          ${['جديد','قيد التجهيز','تم الشحن','تم التسليم','تم التحصيل','ملغي'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <button type="button" class="secondary sm" onclick="printOrderInvoice(${o.id})">🖨️ طباعة الفاتورة</button>
+          ${!isCancelled
+            ? `<button type="button" class="danger sm" onclick="cancelOrder(${o.id})">❌ إلغاء الطلب</button>`
+            : `<button type="button" class="gold sm" onclick="restoreOrder(${o.id})">↩️ استرجاع الطلب</button>
+               <button type="button" class="danger sm" onclick="deleteOrderPermanently(${o.id})">🗑️ حذف نهائي</button>`
+          }
+        </div>
+      </td>
+    </tr>`;
+  }).join('')}</table>`:'<p class="muted">لا توجد طلبات في هذا القسم حالياً.</p>';
+}
+
+function setStatus(id,status){
+  if(!can('orders') && !can('cancelled'))return;
+  let o=data.orders.find(x=>x.id===id);if(!o)return;
+  if(status==='ملغي'){
+    cancelOrder(id);
+    return;
+  }
+  o.status=status;
+  delete o.cancelReason;
+  save();refreshAdmin();
+}
+
+function cancelOrder(id){
+  if(!can('orders'))return;
+  let o=data.orders.find(x=>x.id===id); if(!o)return;
+  if(!confirm(`هل أنت متأكدة من إلغاء الطلب رقم #${String(o.id).slice(-5)} للعميل (${o.name})؟`))return;
+  let reason=prompt('اكتبي سبب الإلغاء (اختياري):','');
+  o.status='ملغي';
+  if(reason && reason.trim()) o.cancelReason=reason.trim();
+  save();
+  refreshAdmin();
+  alert('تم إلغاء الطلب ونقله إلى قائمة "الطلبات الملغاة".');
+}
+
+function restoreOrder(id){
+  if(!can('orders') && !can('cancelled'))return;
+  let o=data.orders.find(x=>x.id===id); if(!o)return;
+  o.status='جديد';
+  delete o.cancelReason;
+  save();
+  refreshAdmin();
+  alert('تم استرجاع الطلب إلى قائمة "الطلبات" بحالة جديد.');
+}
+
+function deleteOrderPermanently(id){
+  if(!can('orders') && !can('cancelled'))return;
+  let o=data.orders.find(x=>x.id===id); if(!o)return;
+  if(!confirm(`حذف الطلب رقم #${String(o.id).slice(-5)} نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`))return;
+  data.orders=data.orders.filter(x=>x.id!==id);
+  save();
+  refreshAdmin();
+}
+
+/* ====== الطباعة من الإدارة (طباعة فاتورة طلب أو طباعة التقارير) ====== */
+function openPrintWindow(title, bodyHtml){
+  let win=window.open('','_blank','width=850,height=750');
+  if(!win){alert('يرجى السماح بفتح النوافذ المنبثقة للطباعة.');return;}
+  win.document.write(`<!doctype html>
+  <html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <title>${esc(title)} - MAZHAR</title>
+    <style>
+      body{font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#222;padding:24px;margin:0}
+      .print-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #24211e;padding-bottom:12px;margin-bottom:18px}
+      .brand{font-family:Georgia,serif;font-size:26px;letter-spacing:3px;font-weight:bold;direction:ltr}
+      .brand small{display:block;font:10px Tahoma;letter-spacing:3px;color:#a98555;text-align:center}
+      .meta{font-size:12px;color:#555;text-align:left}
+      h2{margin:0 0 12px;font-size:18px}
+      .box{border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:14px;background:#faf8f5}
+      table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+      th,td{border:1px solid #ddd;padding:8px;text-align:right;vertical-align:top}
+      th{background:#f3ede4}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+      .stat{border:1px solid #ddd;border-radius:8px;padding:10px;background:#faf8f5}
+      .stat b{display:block;font-size:18px;margin-top:4px}
+      .total-row{background:#f3ede4;font-weight:bold;font-size:14px}
+      .no-print{margin-top:18px;text-align:center}
+      @media print{.no-print{display:none}}
+    </style>
+  </head>
+  <body>
+    <div class="print-header">
+      <div class="brand">MAZHAR<small>FASHION & SHOES</small></div>
+      <div class="meta">
+        <div><b>${esc(title)}</b></div>
+        <div>تاريخ الطباعة: ${new Date().toLocaleString('ar-EG')}</div>
+      </div>
+    </div>
+    ${bodyHtml}
+    <div class="no-print">
+      <button onclick="window.print()" style="padding:10px 22px;background:#24211e;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:bold">🖨️ طباعة الآن / حفظ PDF</button>
+    </div>
+  </body>
+  </html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(()=>{try{win.print();}catch(e){}},300);
+}
+
+function printOrderInvoice(id){
+  let o=data.orders.find(x=>x.id===id); if(!o)return;
+  let subtotal=Number(o.subtotal??o.items.reduce((s,i)=>s+i.price*i.qty,0));
+  let shipping=Number(o.shipping)||0;
+  let total=Number(o.total)||subtotal+shipping;
+
+  let html=`
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          <div><b>رقم الفاتورة / الطلب:</b> #${String(o.id).slice(-5)}</div>
+          <div><b>تاريخ الطلب:</b> ${esc(o.date||'')}</div>
+          <div><b>حالة الطلب:</b> ${esc(o.status)}</div>
+        </div>
+        <div>
+          <div><b>اسم العميل:</b> ${esc(o.name)}</div>
+          <div><b>رقم الموبايل:</b> ${esc(o.phone)}${o.phone2?' / '+esc(o.phone2):''}</div>
+          <div><b>العنوان:</b> ${esc(o.governorate||'')} - ${esc(o.address)}</div>
+          ${o.availableTime?`<div><b>وقت الاستلام:</b> ${esc(o.availableTime)}</div>`:''}
+          ${o.note?`<div><b>ملاحظات:</b> ${esc(o.note)}</div>`:''}
+        </div>
+      </div>
+    </div>
+    <table>
+      <tr><th>م</th><th>المنتج</th><th>اللون</th><th>المقاس</th><th>الكمية</th><th>سعر القطعة</th><th>الإجمالي</th></tr>
+      ${o.items.map((i,idx)=>`<tr>
+        <td>${idx+1}</td>
+        <td><b>${esc(i.name)}</b></td>
+        <td>${esc(i.color||'-')}</td>
+        <td>${esc(i.size||'-')}</td>
+        <td>${i.qty}</td>
+        <td>${money(i.price)}</td>
+        <td>${money(i.price*i.qty)}</td>
+      </tr>`).join('')}
+      <tr><td colspan="6">قيمة المنتجات</td><td><b>${money(subtotal)}</b></td></tr>
+      <tr><td colspan="6">مصاريف الشحن (${esc(o.governorate||'')})</td><td><b>${money(shipping)}</b></td></tr>
+      <tr class="total-row"><td colspan="6">الإجمالي النهائي شامل الشحن</td><td>${money(total)}</td></tr>
+    </table>
+  `;
+  openPrintWindow(`فاتورة طلب #${String(o.id).slice(-5)}`, html);
+}
+
+function printReport(){
+  if(!can('reports'))return;
+  let content=document.getElementById('reportStats')?.innerHTML||'';
+  openPrintWindow('تقارير مبيعات وتحصيل المتجر', content);
+}
+
+function printAdminSection(sectionId, title){
+  let sec=document.getElementById(sectionId);
+  if(!sec)return;
+  let clone=sec.cloneNode(true);
+  clone.querySelectorAll('button, select, .muted').forEach(el=>el.remove());
+  openPrintWindow(title, clone.innerHTML);
+}
+
+function readPermEditor(){
+  let perms={};
+  PERM_KEYS.forEach(p=>{
+    let cb=document.getElementById('perm_'+p.key);
+    perms[p.key]=cb ? !!cb.checked : false;
+  });
+  return perms;
+}
+
+function createUser(){
+  if(!can('users'))return;
+  let username=document.getElementById('newUser').value.trim(),password=document.getElementById('newPass').value;
+  if(!username||password.length<6){alert('اكتبي اسم مستخدم وكلمة مرور 6 أحرف على الأقل');return}
+  if(accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){alert('اسم المستخدم مستخدم بالفعل');return}
+  let role=document.getElementById('newRole').value;
+  let permissions=role==='admin' ? fullPerms(true) : readPermEditor();
+  accounts.push({username,password,role,permissions});save();
+  document.getElementById('newUser').value='';document.getElementById('newPass').value='';
+  refreshAdmin();alert('تم إنشاء الحساب');
+}
+
+function openUserPermsModal(idx){
+  if(!can('users'))return;
+  let a=accounts[idx]; if(!a)return;
+  let perms=normalizePerms(a.permissions);
+  let html=`
+    <p class="muted">حددي الخانات المسموح للحساب (<b>${esc(a.username)}</b>) بالدخول إليها:</p>
+    <div id="modalPermList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:14px">
+      ${PERM_KEYS.map(p=>`
+        <label style="display:flex;align-items:center;gap:8px;background:#faf6f0;padding:8px 10px;border-radius:8px;border:1px solid #e6dcd0;margin:0;cursor:pointer">
+          <input type="checkbox" id="mp_${p.key}" ${perms[p.key]?'checked':''} style="width:auto;margin:0">
+          <span>${esc(p.label)}</span>
+        </label>
+      `).join('')}
+    </div>
+    <button class="gold" style="width:100%" onclick="saveUserPerms(${idx})">حفظ صلاحيات الحساب</button>
+  `;
+  openModal('تعديل صلاحيات: '+a.username, html);
+}
+
+function saveUserPerms(idx){
+  if(!can('users'))return;
+  let a=accounts[idx]; if(!a)return;
+  let updated={};
+  PERM_KEYS.forEach(p=>{
+    updated[p.key]=!!document.getElementById('mp_'+p.key)?.checked;
+  });
+  a.permissions=updated;
+  save();
+  closeModal();
+  refreshAdmin();
+  alert('تم حفظ صلاحيات الحساب.');
+}
+
+function usersHtml(){
+  return `<table><tr><th>اسم المستخدم</th><th>الدور</th><th>الصلاحيات المفعّلة</th><th>إجراء</th></tr>${accounts.map((a,i)=>{
+    let perms=normalizePerms(a.permissions);
+    let enabledLabels=PERM_KEYS.filter(p=>perms[p.key]).map(p=>p.label);
+    return `<tr>
+      <td><b>${esc(a.username)}</b></td>
+      <td>${a.role==='super'?'سوبر أدمن':a.role==='admin'?'أدمن':'موظف'}</td>
+      <td style="font-size:12px">${a.role==='super'?'كل الصلاحيات':(enabledLabels.join('، ')||'<span class="muted">بدون صلاحيات</span>')}</td>
+      <td>${a.role==='super'?'الحساب الرئيسي':`
+        <button class="gold sm" onclick="openUserPermsModal(${i})" style="margin-bottom:4px">تعديل الصلاحيات</button>
+        <button class="secondary sm" onclick="resetPassword(${i})" style="margin-bottom:4px">إعادة تعيين كلمة المرور</button>
+        <button class="danger sm" onclick="deleteUser(${i})">حذف</button>
+      `}</td>
+    </tr>`;
+  }).join('')}</table>`;
+}
+function resetPassword(i){if(!can('users'))return;let v=prompt('اكتبي كلمة المرور الجديدة (6 أحرف على الأقل):');if(v===null)return;if(v.length<6){alert('كلمة المرور قصيرة');return}accounts[i].password=v;save();alert('تم تغيير كلمة المرور')}
+function deleteUser(i){if(!can('users')||accounts[i].role==='super')return;if(confirm('حذف الحساب؟')){accounts.splice(i,1);save();refreshAdmin()}}
+
+syncHeaderVisibility();
+renderProducts();
+if(location.hash==='#admin')openLogin();
+</script>
+</body>
+</html>
