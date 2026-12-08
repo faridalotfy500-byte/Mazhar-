@@ -2106,5 +2106,52 @@ renderProducts();
 if(location.hash==='#admin')openLogin();
 initFirestoreSync();
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCQOIsBmWfNnTSSER7N4jLqBuayd",
+    authDomain: "mazhar-980d2.firebaseapp.com",
+    projectId: "mazhar-980d2",
+    storageBucket: "mazhar-980d2.firebasestorage.app",
+    messagingSenderId: "366855511238",
+    appId: "1:366855511238:web:ec2c6465b1ca367",
+    measurementId: "G-MTLY6DM3CR"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.mazharFirebase = {
+    app,
+    analytics,
+    auth,
+    db,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut,
+    async saveDoc(colName, docId, data) {
+      await setDoc(doc(db, colName, docId), data, { merge: true });
+    },
+    async loadDoc(colName, docId) {
+      const snap = await getDoc(doc(db, colName, docId));
+      return snap.exists() ? snap.data() : null;
+    },
+    async loadAll(colName) {
+      const snap = await getDocs(collection(db, colName));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async removeDoc(colName, docId) {
+      await deleteDoc(doc(db, colName, docId));
+    }
+  };
+</script>
+
 </body>
 </html>
