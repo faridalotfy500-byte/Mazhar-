@@ -2110,7 +2110,7 @@ initFirestoreSync();
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc,onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCQOIsBmWfNnTSSER7N4jLqBuayd",
@@ -2150,7 +2150,84 @@ initFirestoreSync();
     async removeDoc(colName, docId) {
       await deleteDoc(doc(db, colName, docId));
     }
-  };
+  };const storeDocRef = doc(db, "mazhar_store", "main_state");
+let __mazharUnsub = null;
+let __lastCloudTs = 0;
+
+function save(){
+  const nowTs = Date.now();
+  __lastCloudTs = nowTs;
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
+  try{ localStorage.setItem(AUTH, JSON.stringify(accounts)); }catch(_){}
+  try{ localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(myOrderIds)); }catch(_){}
+
+  setDoc(storeDocRef, {
+    products: data.products,
+    orders: data.orders,
+    masterColors: data.masterColors,
+    settings: data.settings,
+    updatedAt: nowTs
+  }).catch(err=>{
+    console.warn("Firestore sync notice:", err);
+  });
+}
+
+async function initFirestoreSync(){
+  try{
+    const snap = await getDoc(storeDocRef);
+    if(snap.exists()){
+      const cloudData = snap.data() || {};
+      __lastCloudTs = Number(cloudData.updatedAt || 0);
+      if(typeof hydrateStoreData === "function"){
+        data = hydrateStoreData(cloudData);
+      }else{
+        data = Object.assign({}, data, cloudData);
+      }
+      try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
+      if(typeof renderProducts === "function") renderProducts();
+      if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
+      if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
+        refreshAdmin();
+      }
+    }else{
+      const nowTs = Date.now();
+      __lastCloudTs = nowTs;
+      await setDoc(storeDocRef, {
+        products: data.products,
+        orders: data.orders,
+        masterColors: data.masterColors,
+        settings: data.settings,
+        updatedAt: nowTs
+      });
+    }
+
+    if(typeof __mazharUnsub === 'function') __mazharUnsub();
+    __mazharUnsub = onSnapshot(storeDocRef, (docSnap)=>{
+      if(!docSnap.exists()) return;
+      const live = docSnap.data() || {};
+      const liveTs = Number(live.updatedAt || 0);
+      if(!liveTs || liveTs <= __lastCloudTs) return;
+      __lastCloudTs = liveTs;
+      if(typeof hydrateStoreData === "function"){
+        data = hydrateStoreData(live);
+      }else{
+        data = Object.assign({}, data, live);
+      }
+      try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
+      if(typeof renderProducts === "function") renderProducts();
+      if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
+      if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
+        refreshAdmin();
+      }
+    });
+  }catch(err){
+    console.warn("Firestore sync notice:", err);
+  }
+}
+
+window.save = save;
+window.initFirestoreSync = initFirestoreSync;
+
 </script>
 
 </body>
