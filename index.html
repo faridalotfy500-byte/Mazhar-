@@ -2150,25 +2150,45 @@ initFirestoreSync();
     async removeDoc(colName, docId) {
       await deleteDoc(doc(db, colName, docId));
     }
-  };const storeDocRef = doc(db, "mazhar_store", "main_state");
+  const storeDocRef = doc(db, "mazhar_store", "main_state");
 let __mazharUnsub = null;
-let __lastCloudTs = 0;
+
+function buildCloudPayload(){
+  return {
+    products: (typeof data !== "undefined" && data && data.products) ? data.products : [],
+    orders: (typeof data !== "undefined" && data && data.orders) ? data.orders : [],
+    masterColors: (typeof data !== "undefined" && data && data.masterColors) ? data.masterColors : [],
+    settings: (typeof data !== "undefined" && data && data.settings) ? data.settings : {},
+    updatedAt: Date.now()
+  };
+}
+
+function applyCloudPayload(cloudData){
+  if(!cloudData || typeof cloudData !== "object") return;
+  if(typeof hydrateStoreData === "function"){
+    data = hydrateStoreData(cloudData);
+  }else if(typeof data !== "undefined"){
+    data = Object.assign({}, data, cloudData);
+  }
+  try{
+    if(typeof KEY !== "undefined" && typeof data !== "undefined"){
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }
+  }catch(_){}
+  if(typeof renderProducts === "function") renderProducts();
+  if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
+  if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
+    refreshAdmin();
+  }
+}
 
 function save(){
-  const nowTs = Date.now();
-  __lastCloudTs = nowTs;
-  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
-  try{ localStorage.setItem(AUTH, JSON.stringify(accounts)); }catch(_){}
-  try{ localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(myOrderIds)); }catch(_){}
+  try{ if(typeof KEY !== "undefined") localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
+  try{ if(typeof AUTH !== "undefined") localStorage.setItem(AUTH, JSON.stringify(accounts)); }catch(_){}
+  try{ if(typeof MY_ORDERS_KEY !== "undefined") localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(myOrderIds)); }catch(_){}
 
-  setDoc(storeDocRef, {
-    products: data.products,
-    orders: data.orders,
-    masterColors: data.masterColors,
-    settings: data.settings,
-    updatedAt: nowTs
-  }).catch(err=>{
-    console.warn("Firestore sync notice:", err);
+  setDoc(storeDocRef, buildCloudPayload(), { merge: true }).catch(err=>{
+    console.error("Firestore save error:", err);
   });
 }
 
@@ -2176,57 +2196,31 @@ async function initFirestoreSync(){
   try{
     const snap = await getDoc(storeDocRef);
     if(snap.exists()){
-      const cloudData = snap.data() || {};
-      __lastCloudTs = Number(cloudData.updatedAt || 0);
-      if(typeof hydrateStoreData === "function"){
-        data = hydrateStoreData(cloudData);
-      }else{
-        data = Object.assign({}, data, cloudData);
-      }
-      try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
-      if(typeof renderProducts === "function") renderProducts();
-      if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
-      if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
-        refreshAdmin();
-      }
+      applyCloudPayload(snap.data());
     }else{
-      const nowTs = Date.now();
-      __lastCloudTs = nowTs;
-      await setDoc(storeDocRef, {
-        products: data.products,
-        orders: data.orders,
-        masterColors: data.masterColors,
-        settings: data.settings,
-        updatedAt: nowTs
-      });
+      await setDoc(storeDocRef, buildCloudPayload(), { merge: true });
     }
 
-    if(typeof __mazharUnsub === 'function') __mazharUnsub();
+    if(typeof __mazharUnsub === "function") __mazharUnsub();
     __mazharUnsub = onSnapshot(storeDocRef, (docSnap)=>{
       if(!docSnap.exists()) return;
-      const live = docSnap.data() || {};
-      const liveTs = Number(live.updatedAt || 0);
-      if(!liveTs || liveTs <= __lastCloudTs) return;
-      __lastCloudTs = liveTs;
-      if(typeof hydrateStoreData === "function"){
-        data = hydrateStoreData(live);
-      }else{
-        data = Object.assign({}, data, live);
-      }
-      try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
-      if(typeof renderProducts === "function") renderProducts();
-      if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
-      if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
-        refreshAdmin();
-      }
+      applyCloudPayload(docSnap.data());
+    }, err=>{
+      console.error("Firestore snapshot error:", err);
     });
   }catch(err){
-    console.warn("Firestore sync notice:", err);
+    console.error("Firestore init error:", err);
   }
 }
 
 window.save = save;
 window.initFirestoreSync = initFirestoreSync;
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", ()=> initFirestoreSync(), { once: true });
+}else{
+  initFirestoreSync();
+}
 
 </script>
 
