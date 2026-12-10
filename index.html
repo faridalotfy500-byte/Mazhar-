@@ -2209,7 +2209,7 @@ function save(){
 
   setDoc(storeDocRef, buildCloudPayload(), { merge: true }).catch(err=>{
     console.error("Firestore save error:", err);
-          alert("تنبيه: لم يتم حفظ التعديلات سحابياً. تأكد من الاتصال بالإنترنت وقواعد Firestore وحجم الصور.");
+          alert("Cloud save failed...");
   
 }
 
