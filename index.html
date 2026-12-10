@@ -2159,6 +2159,7 @@ function buildCloudPayload(){
     orders: (typeof data !== "undefined" && data && data.orders) ? data.orders : [],
     masterColors: (typeof data !== "undefined" && data && data.masterColors) ? data.masterColors : [],
     settings: (typeof data !== "undefined" && data && data.settings) ? data.settings : {},
+    accounts: (typeof accounts !== "undefined" && Array.isArray(accounts)) ? accounts : [],
     updatedAt: Date.now()
   };
 }
@@ -2170,6 +2171,14 @@ function applyCloudPayload(cloudData){
   }else if(typeof data !== "undefined"){
     data = Object.assign({}, data, cloudData);
   }
+  if(Array.isArray(cloudData.accounts) && cloudData.accounts.length && typeof accounts !== "undefined"){
+    accounts = cloudData.accounts;
+    try{
+      if(typeof AUTH !== "undefined"){
+        localStorage.setItem(AUTH, JSON.stringify(accounts));
+      }
+    }catch(_){}
+  }
   try{
     if(typeof KEY !== "undefined" && typeof data !== "undefined"){
       localStorage.setItem(KEY, JSON.stringify(data));
@@ -2177,8 +2186,9 @@ function applyCloudPayload(cloudData){
   }catch(_){}
   if(typeof renderProducts === "function") renderProducts();
   if(typeof updateMyOrdersBadge === "function") updateMyOrdersBadge();
-  if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin')?.classList.contains('hidden') && typeof refreshAdmin === "function"){
-    refreshAdmin();
+  if(typeof currentUser !== "undefined" && currentUser && !document.getElementById('admin').classList.contains('hidden')){
+    if(typeof applyPermissions === "function") applyPermissions();
+    if(typeof refreshAdmin === "function") refreshAdmin();
   }
 }
 
@@ -2189,6 +2199,7 @@ function save(){
 
   setDoc(storeDocRef, buildCloudPayload(), { merge: true }).catch(err=>{
     console.error("Firestore save error:", err);
+    alert("تنبيه: لم يتم حفظ التعديلات سحابياً على Firebase. تأكدي من الاتصال بالإنترنت وقواعد Firestore وحجم الصور.");
   });
 }
 
@@ -2201,8 +2212,8 @@ async function initFirestoreSync(){
       await setDoc(storeDocRef, buildCloudPayload(), { merge: true });
     }
 
-    if(typeof __mazharUnsub === "function") __mazharUnsub();
-    __mazharUnsub = onSnapshot(storeDocRef, (docSnap)=>{
+    if(typeof _mazharUnsub === "function") _mazharUnsub();
+    _mazharUnsub = onSnapshot(storeDocRef, (docSnap)=>{
       if(!docSnap.exists()) return;
       applyCloudPayload(docSnap.data());
     }, err=>{
@@ -2211,6 +2222,8 @@ async function initFirestoreSync(){
   }catch(err){
     console.error("Firestore init error:", err);
   }
+}
+
 }
 
 window.save = save;
