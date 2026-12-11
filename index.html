@@ -592,7 +592,13 @@ async function initFirestoreSync(){
   try{
     const snap = await getDoc(storeDocRef);
     if(snap.exists()){
-      data = hydrateStoreData(snap.data());
+      data = hydrateStoreData(snap.data());const rawDoc = snap.data();
+if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
+  accounts = rawDoc.accounts;
+  accounts.forEach(a => { a.permissions = normalizePerms(a.permissions); });
+  try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
+}
+
       try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
       renderProducts();
       updateMyOrdersBadge();
@@ -614,7 +620,13 @@ async function initFirestoreSync(){
 
   onSnapshot(storeDocRef, (snap)=>{
     if(!snap.exists()) return;
-    data = hydrateStoreData(snap.data());
+    data = hydrateStoreData(snap.data());  const rawDoc = snap.data();
+  if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
+    accounts = rawDoc.accounts;
+    accounts.forEach(a => { a.permissions = normalizePerms(a.permissions); });
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
+  }
+    
     try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
     renderProducts();
     updateMyOrdersBadge();
