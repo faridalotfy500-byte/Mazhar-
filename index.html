@@ -551,41 +551,14 @@ function getCustomerOrders(){
   return data.orders.filter(o=>myOrderIds.includes(o.id));
 }
 
-function save(){
-  try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
-  try{ localStorage.setItem(AUTH,JSON.stringify(accounts)); }catch(_){}
-  try{ localStorage.setItem(MY_ORDERS_KEY,JSON.stringify(myOrderIds)); }catch(_){}
-
-  setDoc(storeDocRef, {
-    products: data.products,
-    orders: data.orders,
-    masterColors: data.masterColors,
-    settings: data.settings,
-    updatedAt: Date.now()
-  }).catch(err=>{
-    console.warn("Firestore sync notice:", err);
-  });
-}
 
 async function uploadImageToStorage(file){
   const safeName = (file.name || 'image').replace(/[^a-zA-Z0-9._-]/g, '_');
   const fileRef = ref(storage, `mazhar_products/${Date.now()}_${Math.random().toString(36).slice(2,7)}_${safeName}`);
   await uploadBytes(fileRef, file);
   return await getDownloadURL(fileRef);
-}
 
-async function resolveFilesToUrls(files){
-  const list = [...(files || [])];
-  if(!list.length) return [];
-  const urls = [];
-  for(const file of list){
-    try{
-      const url = await uploadImageToStorage(file);
-      urls.push(url);
-    }catch(_){
-      const dataUrl = await new Promise((resolve, reject)=>{
-        const r = new FileReader();
-        r.onload = ()=>resolve(r.result);
+
         r.onerror = ()=>reject(new Error('تعذر قراءة الصورة'));
         r.readAsDataURL(file);
       });
@@ -594,7 +567,23 @@ async function resolveFilesToUrls(files){
   }
   return urls;
 }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(_){}
+  try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
+  try { localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(myOrderIds)); } catch(_){}
 
+  setDoc(storeDocRef, {
+    products: data.products,
+    orders: data.orders,
+    masterColors: data.masterColors,
+    settings: data.settings,
+    accounts: accounts,
+    updatedAt: Date.now()
+  }, { merge: true }).catch(err => {
+    console.warn("Firestore sync notice:", err);
+  });
+    }
+  
 let mainAdmin=accounts.find(a=>a.role==='super');
 if(mainAdmin){mainAdmin.username='farida';mainAdmin.password='2631999';mainAdmin.permissions=fullPerms(true);}
 else{accounts.unshift({username:'farida',password:'2631999',role:'super',permissions:fullPerms(true)})}
