@@ -595,7 +595,7 @@ async function initFirestoreSync(){
       data = hydrateStoreData(snap.data());const rawDoc = snap.data();
 if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
   accounts = rawDoc.accounts;
-  accounts.forEach(a => { a.permissions = normalizePerms(a.permissions); });
+  
   try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
 }
 
@@ -623,7 +623,7 @@ if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
     data = hydrateStoreData(snap.data());  const rawDoc = snap.data();
   if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
     accounts = rawDoc.accounts;
-    accounts.forEach(a => { a.permissions = normalizePerms(a.permissions); });
+    
     try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
   }
     
