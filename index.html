@@ -552,30 +552,19 @@ function getCustomerOrders(){
 }
 
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){}
-  try{ localStorage.setItem(AUTH, JSON.stringify(accounts)); }catch(_){}
-  try{ localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(myOrderIds)); }catch(_){}
+  try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
+  try{ localStorage.setItem(AUTH,JSON.stringify(accounts)); }catch(_){}
+  try{ localStorage.setItem(MY_ORDERS_KEY,JSON.stringify(myOrderIds)); }catch(_){}
 
-  const payload = (typeof buildCloudPayload === "function")
-    ? buildCloudPayload()
-    : {
-        products: data.products,
-        orders: data.orders,
-        masterColors: data.masterColors,
-        settings: data.settings,
-        accounts: accounts,
-        updatedAt: Date.now()
-      };
-
-  setDoc(storeDocRef, payload, { merge: true }).catch(err=>{
+  setDoc(storeDocRef, {
+    products: data.products,
+    orders: data.orders,
+    masterColors: data.masterColors,
+    settings: data.settings,
+    updatedAt: Date.now()
+  }).catch(err=>{
     console.warn("Firestore sync notice:", err);
-          alert("Cloud save failed: " + (err && err.message ? err.message : err));
-
   });
-}
-
-}
-
 }
 
 async function uploadImageToStorage(file){
@@ -2210,8 +2199,8 @@ function save(){
 
   setDoc(storeDocRef, buildCloudPayload(), { merge: true }).catch(err=>{
     console.error("Firestore save error:", err);
-          alert("Cloud save failed...");
-  
+    alert("تنبيه: لم يتم حفظ التعديلات سحابياً على Firebase. تأكدي من الاتصال بالإنترنت وقواعد Firestore وحجم الصور.");
+  });
 }
 
 async function initFirestoreSync(){
