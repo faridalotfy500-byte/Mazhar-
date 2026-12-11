@@ -569,7 +569,8 @@ function save(){
 
   setDoc(storeDocRef, payload, { merge: true }).catch(err=>{
     console.warn("Firestore sync notice:", err);
-    alert("سبب عدم الحفظ السحابي: " + (err && err.message ? err.message : err));
+          alert("Cloud save failed: " + (err && err.message ? err.message : err));
+
   });
 }
 
