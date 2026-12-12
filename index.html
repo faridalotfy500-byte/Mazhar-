@@ -634,7 +634,6 @@ onSnapshot(storeDocRef, (snap)=>{
   }
 });
   
-
 function money(n){return Number(n||0).toLocaleString('ar-EG')+' ج.م'}
 function finalPrice(p){let d=p.discountEnabled?computeDiscountAmount(p):0;return Math.max(0,+(Number(p.price||0)-d).toFixed(2))}
 function shippingFor(governorate){
