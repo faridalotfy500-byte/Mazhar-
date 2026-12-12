@@ -587,18 +587,16 @@ function save(){
 let mainAdmin=accounts.find(a=>a.role==='super');
 if(mainAdmin){mainAdmin.username='farida';mainAdmin.password='2631999';mainAdmin.permissions=fullPerms(true);}
 else{accounts.unshift({username:'farida',password:'2631999',role:'super',permissions:fullPerms(true)})}
-
 async function initFirestoreSync(){
   try{
     const snap = await getDoc(storeDocRef);
     if(snap.exists()){
-      data = hydrateStoreData(snap.data());const rawDoc = snap.data();
-if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
-  accounts = rawDoc.accounts;
-  
-  try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
-}
-
+      const rawDoc = snap.data();
+      data = hydrateStoreData(rawDoc);
+      if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
+        accounts = rawDoc.accounts;
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
+      }
       try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
       renderProducts();
       updateMyOrdersBadge();
@@ -611,30 +609,31 @@ if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
         orders: data.orders,
         masterColors: data.masterColors,
         settings: data.settings,
+        accounts: accounts,
         updatedAt: Date.now()
       });
     }
   }catch(err){
     console.warn("Initial Firestore fetch notice:", err);
   }
+}
 
-  onSnapshot(storeDocRef, (snap)=>{
-    if(!snap.exists()) return;
-    data = hydrateStoreData(snap.data());  const rawDoc = snap.data();
+onSnapshot(storeDocRef, (snap)=>{
+  if(!snap.exists()) return;
+  const rawDoc = snap.data();
+  data = hydrateStoreData(rawDoc);
   if (Array.isArray(rawDoc?.accounts) && rawDoc.accounts.length > 0) {
     accounts = rawDoc.accounts;
-    
     try { localStorage.setItem(AUTH_KEY, JSON.stringify(accounts)); } catch(_){}
   }
-    
-    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
-    renderProducts();
-    updateMyOrdersBadge();
-    if(currentUser && !document.getElementById('admin').classList.contains('hidden')){
-      refreshAdmin();
-    }
-  });
-}
+  try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(_){}
+  renderProducts();
+  updateMyOrdersBadge();
+  if(currentUser && !document.getElementById('admin').classList.contains('hidden')){
+    refreshAdmin();
+  }
+});
+  
 
 function money(n){return Number(n||0).toLocaleString('ar-EG')+' ج.م'}
 function finalPrice(p){let d=p.discountEnabled?computeDiscountAmount(p):0;return Math.max(0,+(Number(p.price||0)-d).toFixed(2))}
